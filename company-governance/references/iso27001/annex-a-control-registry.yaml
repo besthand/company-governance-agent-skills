@@ -998,3 +998,399 @@ controls:
       - "Read related risks, legal/contractual requirements and current SoA decision."
       - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
       - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "security configuration"
+      - "scan/check result"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.9"
+    internal_label: "Configuration management"
+    purpose: "Define/maintain/monitor secure configurations."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "security configuration"
+      - "scan/check result"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.10"
+    internal_label: "Information deletion"
+    purpose: "Delete information securely when retention no longer justified."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.11"
+    internal_label: "Data masking"
+    purpose: "Mask/pseudonymize/anonymize sensitive data where appropriate."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.12"
+    internal_label: "Data leakage prevention"
+    purpose: "Reduce unauthorized disclosure/exfiltration risk."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "incident/event record"
+      - "timeline/ticket"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.13"
+    internal_label: "Backup/recovery"
+    purpose: "Maintain and test backups according to recovery needs."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "backup/recovery record"
+      - "restore/continuity test"
+    test_method: "Inspect configured protection and re-perform/sample recovery or continuity test evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.14"
+    internal_label: "Processing redundancy"
+    purpose: "Use redundancy where availability needs justify it."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "backup/recovery record"
+      - "restore/continuity test"
+    test_method: "Inspect configured protection and re-perform/sample recovery or continuity test evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.15"
+    internal_label: "Logging"
+    purpose: "Generate/protect useful security/operational logs."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "configuration"
+      - "native log/alert evidence"
+    test_method: "Inspect configuration and sample recent events to verify collection, protection, detection/use and time coherence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.16"
+    internal_label: "Monitoring"
+    purpose: "Monitor systems/events for anomalous/harmful activity."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "configuration"
+      - "native log/alert evidence"
+    test_method: "Inspect configuration and sample recent events to verify collection, protection, detection/use and time coherence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.17"
+    internal_label: "Time synchronization"
+    purpose: "Keep system clocks sufficiently synchronized."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.18"
+    internal_label: "Privileged utilities"
+    purpose: "Restrict utilities capable of bypassing normal controls."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "identity/role configuration"
+      - "access/approval/review log"
+    test_method: "Sample identities/permissions and compare live state with approved need/authority; verify removals/reviews."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.19"
+    internal_label: "Operational software installation"
+    purpose: "Control software installation on operational systems."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.20"
+    internal_label: "Network security"
+    purpose: "Protect networks/networked systems."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "security configuration"
+      - "scan/check result"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.21"
+    internal_label: "Network services"
+    purpose: "Define/protect security of network services."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "security configuration"
+      - "scan/check result"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.22"
+    internal_label: "Network segregation"
+    purpose: "Separate networks/trust zones where risk justifies."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "security configuration"
+      - "scan/check result"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.23"
+    internal_label: "Web filtering"
+    purpose: "Filter web access where it materially reduces risk."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "security configuration"
+      - "scan/check result"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.24"
+    internal_label: "Cryptography"
+    purpose: "Govern and use cryptography appropriate to risk."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "security configuration"
+      - "scan/check result"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.25"
+    internal_label: "Secure development lifecycle"
+    purpose: "Integrate security through the software lifecycle."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "issue/requirement/ADR"
+      - "PR/CI/test evidence"
+    test_method: "Sample recent changes and trace requirement → implementation → tests/security checks → approval → deployment evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.26"
+    internal_label: "Application security requirements"
+    purpose: "Define security requirements before application implementation/acquisition."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "issue/requirement/ADR"
+      - "PR/CI/test evidence"
+    test_method: "Sample recent changes and trace requirement → implementation → tests/security checks → approval → deployment evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.27"
+    internal_label: "Secure architecture/engineering"
+    purpose: "Apply secure-by-design architecture/engineering principles."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "issue/requirement/ADR"
+      - "PR/CI/test evidence"
+    test_method: "Sample recent changes and trace requirement → implementation → tests/security checks → approval → deployment evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.28"
+    internal_label: "Secure coding"
+    purpose: "Use coding practices that reduce security weaknesses."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "issue/requirement/ADR"
+      - "PR/CI/test evidence"
+    test_method: "Sample recent changes and trace requirement → implementation → tests/security checks → approval → deployment evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.29"
+    internal_label: "Security testing"
+    purpose: "Test security during development and before acceptance/release."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.30"
+    internal_label: "Outsourced development"
+    purpose: "Control security of externally performed development."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Developer / AppSec"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "issue/requirement/ADR"
+      - "PR/CI/test evidence"
+    test_method: "Sample recent changes and trace requirement → implementation → tests/security checks → approval → deployment evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.31"
+    internal_label: "Environment separation"
+    purpose: "Separate dev/test/prod environments and access/data appropriately."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.32"
+    internal_label: "Change management"
+    purpose: "Authorize/test/record/review system changes."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Sample recent changes and trace requirement → implementation → tests/security checks → approval → deployment evidence."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.33"
+    internal_label: "Test information"
+    purpose: "Protect information used in testing."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Developer / AppSec"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "issue/requirement/ADR"
+      - "PR/CI/test evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
+  - id: "A.8.34"
+    internal_label: "Audit-test protection"
+    purpose: "Plan audit/testing to avoid harming operational systems."
+    soa_decision: "REQUIRED" # REQUIRED means every control needs an SoA decision, not that every control must be implemented
+    suggested_operator: "Security / DevOps / AI CISO"
+    agent_execution:
+      - "Read related risks, legal/contractual requirements and current SoA decision."
+      - "If applicable, define the company-specific requirement, owner/operator, implementation, exception path, evidence source and test criteria."
+      - "Operate or verify the control through native platforms; do not rely on policy text alone."
+      - "Record PASS/FAIL/UNKNOWN/NOT_TESTED only against explicit test criteria and evidence."
+    expected_artifacts:
+      - "procedure/configuration or decision record"
+      - "native operational evidence"
+    test_method: "Inspect applicable documented rule/implementation and sample native evidence that it operates as intended."
+    human_approval_trigger: "Any action that exceeds authority.yaml or accepts material residual risk."
