@@ -1,0 +1,12 @@
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
+leadership_records: []
+# decision, resource, policy_direction, integration_action, improvement_support, approved_by, evidence_ref

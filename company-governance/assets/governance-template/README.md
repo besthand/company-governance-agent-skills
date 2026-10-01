@@ -1,3 +1,8 @@
-# Company Governance Repository
+# Canonical Company Governance Repository
 
-This is the canonical governance repository. Replace all `TBD` and `TO_BE_CONFIRMED` values with organization-specific decisions. Do not claim certification or control effectiveness from the presence of these files alone.
+This repository is the authoritative ISMS state. Replace all `TBD`/`TO_BE_CONFIRMED` values with actual organization decisions/evidence. Presence of a template is not evidence of control effectiveness or certification.
+
+Directories:
+- `governance/`: maintained policies/process definitions.
+- `registers/`: live structured state (risk, SoA, assets, suppliers, agents, documents, findings, exceptions).
+- `records/`: retained results/evidence summaries/approvals.

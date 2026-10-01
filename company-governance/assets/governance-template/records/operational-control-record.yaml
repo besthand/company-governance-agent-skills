@@ -1,0 +1,12 @@
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
+operations: []
+# id, process/control, criteria, actor, date, inputs, action, change_ref, result, evidence_refs, exception_ref

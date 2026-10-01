@@ -1,0 +1,309 @@
+version: 0.2
+standard: "ISO/IEC 27001:2022 + Amd 1:2024"
+note: "Original operational summaries; use licensed standard for normative wording."
+requirements:
+  - clause: "4.1"
+    title: "Organization context"
+    summary: "Determine internal/external issues relevant to ISMS outcomes, including climate-change relevance."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/context-register.yaml"
+    suggested_accountability: "Founder/AI CISO"
+    agent_actions:
+      - "identify context issues"
+      - "record climate relevance decision"
+      - "define review triggers"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "4.2"
+    title: "Interested parties"
+    summary: "Identify relevant interested parties, their security-related requirements, and which requirements the ISMS addresses."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/interested-parties.yaml"
+    suggested_accountability: "Founder/AI CISO"
+    agent_actions:
+      - "identify parties"
+      - "map legal/contract/customer/supplier requirements"
+      - "decide ISMS-addressed requirements"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "4.3"
+    title: "ISMS scope"
+    summary: "Define and maintain ISMS boundaries/applicability considering 4.1, 4.2 and interfaces/dependencies."
+    mandatory: true
+    documented_information_class: "mandatory_document"
+    template: "records/isms-scope.md"
+    suggested_accountability: "Founder"
+    agent_actions:
+      - "draft scope"
+      - "map dependencies and exclusions"
+      - "obtain Top Management approval"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "4.4"
+    title: "ISMS establishment and improvement"
+    summary: "Establish, implement, maintain and continually improve the ISMS and needed processes/interactions."
+    mandatory: true
+    documented_information_class: "system_evidence"
+    template: "records/isms-process-map.md"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "maintain ISMS process map"
+      - "link lifecycle workflows"
+      - "track system improvement"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "5.1"
+    title: "Leadership and commitment"
+    summary: "Top Management demonstrates leadership, integration, resources, direction and support for continual improvement."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/leadership-evidence.yaml"
+    suggested_accountability: "Founder"
+    agent_actions:
+      - "prepare leadership decisions/resources"
+      - "capture approvals/resource commitments"
+      - "escalate reserved decisions"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "5.2"
+    title: "Information security policy"
+    summary: "Maintain an approved policy appropriate to purpose, requirements and continual improvement, communicated/available as appropriate."
+    mandatory: true
+    documented_information_class: "mandatory_document"
+    template: "records/information-security-policy.md"
+    suggested_accountability: "Founder"
+    agent_actions:
+      - "draft/review policy"
+      - "route for Top Management approval"
+      - "record communication and availability"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "5.3"
+    title: "Roles responsibilities authorities"
+    summary: "Assign and communicate responsibilities/authorities for ISMS conformity and reporting performance."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/roles-authority.yaml"
+    suggested_accountability: "Founder/AI CISO"
+    agent_actions:
+      - "maintain role registry"
+      - "assign human owner and agent operator"
+      - "communicate boundaries"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "6.1.1"
+    title: "Risks and opportunities"
+    summary: "Determine ISMS risks/opportunities and plan/integrate actions, considering context and interested parties."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/isms-risks-opportunities.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "identify management-system risks/opportunities"
+      - "plan actions"
+      - "evaluate action effectiveness"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "6.1.2"
+    title: "Information security risk assessment process"
+    summary: "Define and apply consistent risk criteria and a repeatable identification/analysis/evaluation process."
+    mandatory: true
+    documented_information_class: "mandatory_document"
+    template: "records/risk-methodology.md"
+    suggested_accountability: "Founder/AI CISO"
+    agent_actions:
+      - "maintain methodology"
+      - "define criteria and acceptance"
+      - "apply consistently"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "6.1.3"
+    title: "Information security risk treatment"
+    summary: "Define/apply treatment process; select controls, compare with Annex A, create SoA/treatment plan and obtain risk-owner acceptance."
+    mandatory: true
+    documented_information_class: "mandatory_document"
+    template: "records/risk-treatment-process.md"
+    suggested_accountability: "Founder/AI CISO"
+    agent_actions:
+      - "select treatments"
+      - "derive necessary controls"
+      - "compare all Annex A"
+      - "maintain SoA and treatment plan"
+      - "obtain residual risk acceptance"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "6.2"
+    title: "Security objectives"
+    summary: "Maintain measurable/monitored objectives consistent with policy and plan owners/resources/timing/evaluation."
+    mandatory: true
+    documented_information_class: "mandatory_document"
+    template: "records/security-objectives.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "set objectives"
+      - "define measures/owners/resources/due dates"
+      - "monitor progress"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "6.3"
+    title: "Planning ISMS changes"
+    summary: "Carry out changes to the ISMS in a planned manner."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/isms-change-record.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "identify ISMS change"
+      - "assess impact/dependencies/resources"
+      - "approve and verify change"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "7.1"
+    title: "Resources"
+    summary: "Determine and provide resources needed to establish, implement, maintain and improve the ISMS."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/resource-plan.yaml"
+    suggested_accountability: "Founder/AI CISO"
+    agent_actions:
+      - "identify resource gaps"
+      - "propose budget/tools/external support"
+      - "record decisions"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "7.2"
+    title: "Competence"
+    summary: "Determine competence needed, ensure competence/action, and retain evidence."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/competence-register.yaml"
+    suggested_accountability: "Founder/AI CISO"
+    agent_actions:
+      - "define role competence"
+      - "assess evidence"
+      - "plan gap closure"
+      - "retain competence evidence"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "7.3"
+    title: "Awareness"
+    summary: "Ensure persons under organization control know policy, contribution/benefits and consequences of nonconformity."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/awareness-record.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "deliver/confirm awareness"
+      - "record completion/acknowledgement"
+      - "refresh on material change"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "7.4"
+    title: "Communication"
+    summary: "Determine what/when/with whom/how ISMS communications occur."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/communication-plan.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "maintain communication matrix"
+      - "execute required communication"
+      - "preserve significant records"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "7.5"
+    title: "Documented information"
+    summary: "Create, update and control required/necessary documented information."
+    mandatory: true
+    documented_information_class: "mandatory_process"
+    template: "records/document-register.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "apply metadata/version/review/approval"
+      - "control access/distribution/retention"
+      - "manage external-origin documents"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "8.1"
+    title: "Operational planning and control"
+    summary: "Plan/implement/control processes, criteria, planned changes and externally provided relevant processes; retain information as needed for confidence."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/operational-control-record.yaml"
+    suggested_accountability: "Role operator"
+    agent_actions:
+      - "execute operational criteria"
+      - "record material changes"
+      - "retain evidence sufficient for confidence"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "8.2"
+    title: "Risk assessment operation"
+    summary: "Perform risk assessments at planned intervals and on significant changes; retain results."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/risk-register.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "perform assessment"
+      - "record results/rationale/owners"
+      - "trigger reassessment on change"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "8.3"
+    title: "Risk treatment operation"
+    summary: "Implement treatment plan and retain results."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/risk-treatment-plan.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "track treatment actions"
+      - "verify implementation/evidence"
+      - "record residual risk and acceptance"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "9.1"
+    title: "Monitoring measurement analysis evaluation"
+    summary: "Define what/how/when/by whom to monitor/measure/analyze/evaluate and retain results."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/monitoring-measurement.yaml"
+    suggested_accountability: "Assurance/AI CISO"
+    agent_actions:
+      - "define metrics/methods"
+      - "collect evidence"
+      - "analyze/evaluate ISMS effectiveness"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "9.2"
+    title: "Internal audit"
+    summary: "Conduct objective/impartial internal audits at planned intervals using an audit programme, criteria/scope/methods and retained results."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/internal-audit-program.yaml"
+    suggested_accountability: "Independent auditor + Assurance support"
+    agent_actions:
+      - "prepare programme/evidence"
+      - "ensure independence"
+      - "record findings/results/follow-up"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "9.3"
+    title: "Management review"
+    summary: "Top Management reviews ISMS at planned intervals using required inputs and records decisions/changes/improvements."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/management-review-record.md"
+    suggested_accountability: "Founder + AI CISO support"
+    agent_actions:
+      - "prepare complete input pack"
+      - "separate recommendations from decisions"
+      - "record Top Management outputs/actions"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "10.1"
+    title: "Continual improvement"
+    summary: "Continually improve suitability, adequacy and effectiveness of the ISMS."
+    mandatory: true
+    documented_information_class: "supporting_record"
+    template: "records/improvement-register.yaml"
+    suggested_accountability: "AI CISO"
+    agent_actions:
+      - "identify improvement"
+      - "prioritize/implement"
+      - "verify benefit and update system"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]
+  - clause: "10.2"
+    title: "Nonconformity corrective action"
+    summary: "React to nonconformity, control/correct consequences, determine causes, implement actions, review effectiveness and retain evidence."
+    mandatory: true
+    documented_information_class: "mandatory_record"
+    template: "records/nonconformity-capa.yaml"
+    suggested_accountability: "Assurance/Owner"
+    agent_actions:
+      - "record nonconformity"
+      - "contain/correct"
+      - "root-cause"
+      - "corrective action"
+      - "effectiveness verification"
+    status_values: [NOT_STARTED, IN_PROGRESS, IMPLEMENTED, EVIDENCED, NEEDS_REVIEW]

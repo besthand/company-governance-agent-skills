@@ -1,0 +1,19 @@
+document_control:
+  id: IAP-001
+  owner: Founder
+  version: "0.1"
+  status: DRAFT
+  approver: Founder
+  approval_status: PENDING
+  classification: INTERNAL
+  review_trigger: "risk/change/previous audit/programme review"
+audit_program:
+  objectives: TBD
+  frequency_basis: "importance of processes, risk, material change and previous audit results"
+  methods: []
+  responsibilities: []
+  planning_requirements: []
+  reporting_requirements: []
+  audits: []
+# each audit: id, criteria, scope, method, auditor, competence_ref, independence_statement,
+# planned_date_or_trigger, plan_ref, report_ref, findings, management_reported_at, follow_up

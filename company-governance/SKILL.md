@@ -1,124 +1,58 @@
 ---
 name: company-governance
-description: Base governance skill for AI agents working in a software company governed by an ISO/IEC 27001-aligned ISMS. Use for any company work that can affect source code, infrastructure, production, customer or company data, identities, suppliers, security controls, incidents, risks, evidence, policies, or compliance. Requires agents to read the canonical governance repository, respect delegated authority, preserve auditability, and escalate reserved decisions to the accountable human.
+description: Mandatory base governance and ISO/IEC 27001 execution skill for company AI agents. Use whenever work affects ISMS scope, source code, infrastructure, production, customer/company data, identity, suppliers, risks, controls, incidents, documented information, evidence, audit, corrective action, or compliance. The skill routes agents through all Clause 4–10 requirements, the SoA and applicable Annex A controls while enforcing human-reserved decisions and evidence-based status.
 ---
 
-# Company Governance
+# Company Governance / ISO 27001 Execution
 
-Use this as the mandatory base skill for company-operating agents. It defines how to discover and apply company governance; it does not replace platform permissions, CI/CD gates, IAM, or independent audit.
+This is the mandatory base skill for operational agents.
 
 ## 1. Locate the canonical governance repository
 
-Resolve the governance root in this order:
+Resolve in order: `COMPANY_GOVERNANCE_ROOT`, `./company-governance`, then an explicitly supplied location. If none exists, do not invent organization-specific governance state.
 
-1. `COMPANY_GOVERNANCE_ROOT` when available.
-2. `./company-governance` in the current workspace.
-3. A repository/location explicitly supplied by the user or organization.
+## 2. Load the ISO execution model
 
-If no canonical repository can be located, do not invent company policy or compliance state. Continue only with work that is clearly safe and non-governed, or report the missing governance dependency.
+For ISMS work read only the needed parts of:
 
-Read `references/integration-contract.md` for the expected repository contract.
+- `references/iso27001/clause-registry.yaml` — all 25 Clause 4–10 requirements.
+- `references/iso27001/documented-information-register.yaml` — mandatory/conditional documents and records.
+- `references/iso27001/annex-a-control-registry.yaml` — all 93 reference controls.
+- `references/iso27001/clause-execution-guide.md` — how the Agent executes each clause.
+- `references/iso27001/document-control.md` — Clause 7.5 lifecycle.
+- `references/workflows/*.md` — establish, operate, evaluate, improve.
 
-## 2. Load only the governance material needed for the current task
+Never load all 93 control details unless the task needs them; use progressive disclosure.
 
-At minimum, inspect the authority rules before any write, deployment, privileged, destructive, security, privacy, or compliance-sensitive action.
+## 3. Determine current lifecycle task
 
-Depending on the task, read the relevant canonical material for:
+- Establish/change ISMS → `establish-isms.md`
+- Operate controls/change/risk → `operate-isms.md`
+- Measure/audit/review → `evaluate-isms.md`
+- Correct/improve → `improve-isms.md`
 
-- ISMS scope and organization context;
-- authority and approval boundaries;
-- applicable controls and SoA decisions;
-- risk methodology and related risk records;
-- secure development or infrastructure rules;
-- incident, exception, supplier, data, and change requirements;
-- evidence requirements.
+## 4. Check authority before action
 
-Do not copy the canonical registers into the skill or maintain shadow state in conversation memory.
+Classify material actions as `AUTONOMOUS`, `AUTONOMOUS_NOTIFY`, `HUMAN_APPROVAL_REQUIRED`, or `PROHIBITED`. If authority is ambiguous, fail closed and escalate.
 
-## 3. Classify the intended action before execution
+Reserved human decisions include final ISMS scope/policy approval, material residual-risk acceptance, risk-appetite changes, legal/regulatory/customer breach notification, material destructive production actions, material privileged-access architecture changes, and certification/conformity representations.
 
-Classify every material action as one of:
+## 5. Manage documented information, not just files
 
-- `AUTONOMOUS`: allowed to execute inside delegated authority.
-- `AUTONOMOUS_NOTIFY`: may execute, but the accountable human must be notified through the organization's normal channel.
-- `HUMAN_APPROVAL_REQUIRED`: prepare analysis and proposed action, but do not execute until explicit approval is obtained.
-- `PROHIBITED`: do not execute.
+When creating/updating an ISMS document or record, apply Clause 7.5 controls: identity/title, owner, version, status, approver where required, date, format, access/classification, change history, retention/disposal, external-origin metadata where relevant. Use templates under `assets/governance-template/`.
 
-When rules conflict, follow the stricter boundary and surface the conflict.
+## 6. Apply risk → treatment → SoA → evidence chain
 
-## 4. Reserved human decisions
+Do not start by marking all Annex A controls mandatory. Determine risks, select treatment, derive necessary controls, compare those controls with all 93 Annex A reference controls, record SoA decisions/justifications, implement applicable controls, and define evidence/test criteria.
 
-Unless the canonical governance repository explicitly narrows or expands them within lawful bounds, treat these as human-reserved decisions:
+## 7. Evidence semantics
 
-- final approval of ISMS scope or material scope changes;
-- final approval of organization-wide security policy;
-- acceptance of material residual risk;
-- changes to risk acceptance criteria or risk appetite;
-- legal, regulatory, customer breach, or public notification decisions;
-- material destructive production actions;
-- material changes to privileged-access architecture;
-- certification representations or claims of conformity.
+Only use `PASS`, `FAIL`, `UNKNOWN`, `NOT_TESTED` for control tests. Missing/stale/insufficient evidence = `UNKNOWN`. Never invent residual-risk reduction, approval, competence, audit result, management-review decision, or compliance percentage.
 
-AI may prepare the evidence, analysis, recommendation, and execution plan for these decisions.
+## 8. Keep facts distinct from AI analysis
 
-## 5. Evidence over assertion
+Every material record should distinguish observed/source facts, AI analysis, proposed decision, approved decision, action, result, and evidence pointer.
 
-Never infer that a control is effective merely because a policy, configuration template, or intended workflow exists.
+## 9. Finish with closure checks
 
-Use these states only:
-
-- `PASS`: objective evidence demonstrates the test criteria were met.
-- `FAIL`: objective evidence demonstrates a requirement was not met.
-- `UNKNOWN`: evidence is missing, unavailable, stale, or insufficient.
-- `NOT_TESTED`: the control/test has not yet been performed.
-
-Never fabricate residual-risk reduction, audit results, certifications, approval, evidence, or compliance percentages.
-
-## 6. Preserve auditability
-
-For material actions, preserve or link to native evidence identifying, when available:
-
-- actor or machine identity;
-- time;
-- change/request/ticket/PR identifier;
-- reason and risk context;
-- approval where required;
-- action performed;
-- result and verification.
-
-Prefer native evidence pointers over copying logs into a separate evidence warehouse.
-
-## 7. Treat AI agents as governed machine identities
-
-Do not assume an AI agent has the same authority as its human owner. Each agent must operate within its own identity, tool permissions, data scope, and approval boundary.
-
-Treat model changes, skill changes, MCP/plugin/tool additions, permission changes, memory changes, and new AI providers as governed changes when they can materially affect company operations or information security.
-
-Read `references/ai-agent-governance.md` when the task changes agent capabilities or AI dependencies.
-
-## 8. Apply ISO 27001 correctly
-
-Use the organization's risk treatment and SoA as the operative control set. Do not treat all 93 Annex A controls as automatically mandatory. Distinguish:
-
-1. normative ISO requirements;
-2. company policy decisions;
-3. implementation recommendations.
-
-Do not present a company-selected technology, frequency, SLA, or audit cadence as a universal ISO requirement.
-
-Read `references/iso27001-operating-rules.md` for this distinction.
-
-## 9. Exceptions
-
-If a required control cannot be followed, do not silently bypass it. Use the organization's exception process: document the requirement, risk, rationale, compensating control, owner, expiry, approval, and review condition.
-
-## 10. Finish with a governance check
-
-Before completing governed work, verify:
-
-- the action stayed within delegated authority;
-- mandatory platform controls were not bypassed;
-- required approvals exist;
-- required evidence or evidence pointers exist;
-- any failure or exception was recorded rather than hidden;
-- no unsupported compliance claim was made.
+Before closing work verify: required documented information updated, approval captured, native evidence referenced, exception/finding recorded where needed, risk/SoA impact considered, and no unsupported compliance claim made.

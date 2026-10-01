@@ -1,0 +1,18 @@
+document_control:
+  id: MM-001
+  owner: agent:executive-ciso
+  version: "0.1"
+  status: DRAFT
+  classification: INTERNAL
+measurement_plan:
+  - id: TBD
+    what_to_monitor_or_measure: TBD
+    related_process_or_control: TBD
+    method_for_valid_results: TBD
+    when_to_monitor_or_measure: TBD
+    who_monitors_or_measures: TBD
+    when_results_are_analyzed_evaluated: TBD
+    who_analyzes_evaluates: TBD
+    evaluation_criteria: TBD
+results: []
+# each result: plan_id, period/time, value/observation, evidence_ref, analysis, evaluation, action_ref

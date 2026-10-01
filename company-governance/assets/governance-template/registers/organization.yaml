@@ -1,8 +1,22 @@
-legal_entity: TBD
-products_services: []
-locations: []
-isms_scope: TBD
-climate_relevance:
-  status: TO_BE_CONFIRMED
-  rationale: TBD
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
+organization:
+  legal_entity: TBD
+  products_services: []
+  locations: []
+  top_management: Founder
+  isms_scope_ref: records/isms-scope.md
+context:
+  climate_change_relevance: TO_BE_CONFIRMED
+  climate_rationale: TBD
+  internal_issues: []
+  external_issues: []
 interested_parties: []

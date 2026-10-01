@@ -1,0 +1,12 @@
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
+nonconformities: []
+# id, requirement, condition, evidence, immediate_correction, consequences, root_cause, recurrence_review, corrective_action, owner, due_date, verification_method, result, effectiveness, status
