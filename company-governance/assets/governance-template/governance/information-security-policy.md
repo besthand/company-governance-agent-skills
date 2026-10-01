@@ -1,7 +1,22 @@
+---
+id: GOV-POL-001
+owner: Founder
+version: 0.1
+status: DRAFT
+approver: Founder
+approval_status: PENDING
+classification: INTERNAL
+---
 # Information Security Policy
 
-Status: DRAFT
-Approved by: TBD
-Effective date: TBD
+## Purpose and scope
+TBD
 
-The organization manages information-security risk to protect confidentiality, integrity and availability within the approved ISMS scope. Controls are selected from risk treatment, applicable legal/contractual requirements, and organizational context. AI agents operate only within delegated authority and platform-enforced permissions.
+## Commitments
+- manage information-security risk within the approved ISMS scope;
+- satisfy applicable requirements;
+- establish a framework for security objectives;
+- continually improve the ISMS.
+
+## Governance
+AI agents execute delegated work; Top Management retains final accountability and reserved decisions.
