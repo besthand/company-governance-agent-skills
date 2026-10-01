@@ -83,6 +83,24 @@ Agent 依 `operate-isms.md` 執行 Change、Risk Reassessment、Applicable Contr
 - `evaluate-isms.md`：9.1 Monitoring、9.2 Internal Audit、9.3 Management Review。
 - `improve-isms.md`：10.1 Continual Improvement、10.2 Nonconformity / Corrective Action。
 
+## Validation 與 Readiness 範圍
+
+`structure` 檢查最低必要檔案與既有 SoA 檢查；`readiness` 另遞迴檢查 Canonical Governance Repository 中 `governance/`、`registers/`、`records/` 的 `.md`、`.yaml`、`.yml` 檔案，任何 `TBD` 或 `TO_BE_CONFIRMED` 都會回傳 `status=FAIL`，exit code 為 `1`。通過時為 `status=PASS`，exit code 為 `0`。
+
+- supporting records（例如 Context、Interested Parties、Roles/Authority）只要存在，就在 readiness 範圍內，不限於 structure 的最低必要清單。
+- `governance/topics/` 中實際存在的文件視為已選用的正式政策；不要求建立所有 topic policies。尚未選用的範本應留在 Skill assets，或放在上述三個正式狀態目錄以外的 `templates/`。
+- `README.md` 是使用說明，不檢查其中教學用的 placeholder；上述三個目錄以外的 Skill assets、references 與 templates 也不掃描。正式法律／合規記錄若放在 `records/` 等正式目錄，仍會檢查。
+- readiness 不接受上述三個正式目錄或其內的符號連結（包含失效連結），會明確回傳 `FAIL`，避免遺漏連結目錄或讀取外部檔案；請使用實際的正式文件／記錄。
+- placeholder 檢查通過不代表核准、證據有效性、控制有效性或 ISO conformity 已被驗證。
+
+```bash
+python company-governance/scripts/validate_governance_repo.py \
+  --root /path/to/company-governance --mode readiness
+
+# 從 Skill Pack repo 根目錄執行完整回歸測試（Python 標準函式庫，無額外套件）
+python -m unittest discover -v
+```
+
 ## Documented Information
 
 完整清單請讀：
