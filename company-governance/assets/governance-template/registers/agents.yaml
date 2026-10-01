@@ -1,26 +1,31 @@
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
 agents:
-  - id: ai-ciso
+  - id: agent:executive-ciso
+    human_owner: Founder
     role: AI Executive / CISO
-    human_owner: TBD
-    required_skills: [company-governance, ai-ciso-governance]
-    authority: TBD
-  - id: developer
+    authority_profile: TBD
+  - id: agent:developer
+    human_owner: Founder
     role: Developer Agent
-    human_owner: TBD
-    required_skills: [company-governance, secure-development]
-    authority: TBD
-  - id: devops
+    authority_profile: TBD
+  - id: agent:devops
+    human_owner: Founder
     role: DevOps Agent
-    human_owner: TBD
-    required_skills: [company-governance, infrastructure-security]
-    authority: TBD
-  - id: security
+    authority_profile: TBD
+  - id: agent:security
+    human_owner: Founder
     role: Security Agent
-    human_owner: TBD
-    required_skills: [company-governance, infrastructure-security]
-    authority: TBD
-  - id: assurance
+    authority_profile: TBD
+  - id: agent:assurance
+    human_owner: Founder
     role: Assurance Agent
-    human_owner: TBD
-    required_skills: [company-governance, continuous-assurance]
-    authority: TBD
+    authority_profile: READ_ONLY_ASSURANCE
