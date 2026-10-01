@@ -1,0 +1,12 @@
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
+communications: []
+# topic, what, when_or_trigger, audience, channel, owner, approval_required, record_ref
