@@ -33,26 +33,47 @@ required = [
 ]
 
 for rel in required:
-    if not (root / rel).exists():
+    if not (root / rel).is_file():
         errors.append('missing ' + rel)
 
+readiness_paths = []
+if args.mode == 'readiness':
+    # Structure requirements are a minimum, not the set of live ISMS records.
+    # Present topic policies are in scope; absent, unselected topics are optional.
+    # Instructional README files and assets/templates outside these live-state
+    # directories are not organization decisions or evidence.
+    for directory in ['governance', 'registers', 'records']:
+        directory_path = root / directory
+        if directory_path.is_symlink():
+            errors.append('symlink not allowed in live ISMS state: ' + directory)
+            continue
+        # rglob does not descend into directory symlinks. Reject them explicitly
+        # rather than silently omitting records, and never open file symlinks.
+        for path in sorted(directory_path.rglob('*')):
+            if path.is_symlink():
+                errors.append('symlink not allowed in live ISMS state: ' + path.relative_to(root).as_posix())
+                continue
+            if not path.is_file() or path.suffix.lower() not in {'.md', '.yaml', '.yml'}:
+                continue
+            if path.name.lower() == 'readme.md':
+                continue
+            readiness_paths.append(path)
+
 soa_path = root / 'registers/soa.yaml'
-if soa_path.exists():
+# In readiness mode, only read a SoA admitted by the no-symlink traversal.
+if soa_path.is_file() and (args.mode == 'structure' or soa_path in readiness_paths):
     text = soa_path.read_text(encoding='utf-8', errors='ignore')
     ids = re.findall(r'control_id:\s*["\']?(A\.[5-8]\.\d+)', text)
     if len(set(ids)) != 93:
         errors.append(f'SoA distinct control IDs={len(set(ids))}, expected 93')
 
 if args.mode == 'readiness':
-    for rel in required:
-        path = root / rel
-        if not path.exists():
-            continue
+    for path in readiness_paths:
         text = path.read_text(encoding='utf-8', errors='ignore')
         if re.search(r'\b(TBD|TO_BE_CONFIRMED)\b', text):
-            warnings.append('placeholder: ' + rel)
+            warnings.append('placeholder: ' + path.relative_to(root).as_posix())
     if warnings:
-        errors.append('readiness mode: unresolved placeholders exist in required ISMS records')
+        errors.append('readiness mode: unresolved placeholders exist in live ISMS documents or records')
 
 print('governance_root=' + str(root))
 print('status=' + ('FAIL' if errors else 'PASS'))
