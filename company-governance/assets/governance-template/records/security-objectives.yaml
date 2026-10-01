@@ -1,0 +1,12 @@
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
+objectives: []
+# id, objective, metric, baseline, target, owner, resources, due_date, measurement_method, status, result_refs
