@@ -1,466 +1,941 @@
-statement_of_applicability:
-  - id: A.5.1
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.1
-  - id: A.5.2
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.2
-  - id: A.5.3
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.3
-  - id: A.5.4
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.4
-  - id: A.5.5
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.5
-  - id: A.5.6
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.6
-  - id: A.5.7
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.7
-  - id: A.5.8
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.8
-  - id: A.5.9
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.9
-  - id: A.5.10
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.10
-  - id: A.5.11
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.11
-  - id: A.5.12
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.12
-  - id: A.5.13
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.13
-  - id: A.5.14
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.14
-  - id: A.5.15
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.15
-  - id: A.5.16
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.16
-  - id: A.5.17
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.17
-  - id: A.5.18
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.18
-  - id: A.5.19
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.19
-  - id: A.5.20
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.20
-  - id: A.5.21
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.21
-  - id: A.5.22
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.22
-  - id: A.5.23
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.23
-  - id: A.5.24
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.24
-  - id: A.5.25
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.25
-  - id: A.5.26
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.26
-  - id: A.5.27
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.27
-  - id: A.5.28
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.28
-  - id: A.5.29
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.29
-  - id: A.5.30
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.30
-  - id: A.5.31
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.31
-  - id: A.5.32
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.32
-  - id: A.5.33
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.33
-  - id: A.5.34
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.34
-  - id: A.5.35
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.35
-  - id: A.5.36
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.36
-  - id: A.5.37
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.5.37
-  - id: A.6.1
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.1
-  - id: A.6.2
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.2
-  - id: A.6.3
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.3
-  - id: A.6.4
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.4
-  - id: A.6.5
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.5
-  - id: A.6.6
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.6
-  - id: A.6.7
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.7
-  - id: A.6.8
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.6.8
-  - id: A.7.1
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.1
-  - id: A.7.2
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.2
-  - id: A.7.3
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.3
-  - id: A.7.4
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.4
-  - id: A.7.5
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.5
-  - id: A.7.6
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.6
-  - id: A.7.7
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.7
-  - id: A.7.8
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.8
-  - id: A.7.9
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.9
-  - id: A.7.10
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.10
-  - id: A.7.11
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.11
-  - id: A.7.12
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.12
-  - id: A.7.13
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.13
-  - id: A.7.14
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.7.14
-  - id: A.8.1
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.1
-  - id: A.8.2
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.2
-  - id: A.8.3
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.3
-  - id: A.8.4
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.4
-  - id: A.8.5
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.5
-  - id: A.8.6
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.6
-  - id: A.8.7
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.7
-  - id: A.8.8
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.8
-  - id: A.8.9
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.9
-  - id: A.8.10
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.10
-  - id: A.8.11
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.11
-  - id: A.8.12
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.12
-  - id: A.8.13
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.13
-  - id: A.8.14
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.14
-  - id: A.8.15
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.15
-  - id: A.8.16
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.16
-  - id: A.8.17
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.17
-  - id: A.8.18
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.18
-  - id: A.8.19
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.19
-  - id: A.8.20
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.20
-  - id: A.8.21
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.21
-  - id: A.8.22
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.22
-  - id: A.8.23
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.23
-  - id: A.8.24
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.24
-  - id: A.8.25
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.25
-  - id: A.8.26
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.26
-  - id: A.8.27
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.27
-  - id: A.8.28
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.28
-  - id: A.8.29
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.29
-  - id: A.8.30
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.30
-  - id: A.8.31
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.31
-  - id: A.8.32
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.32
-  - id: A.8.33
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.33
-  - id: A.8.34
-    applicable: TO_BE_CONFIRMED
-    rationale: TBD
-    implementation_status: NOT_TESTED
-    control_reference: A.8.34
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "planned interval or material change"
+soa:
+  - control_id: "A.5.1"
+    internal_label: "Security policy set"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.2"
+    internal_label: "Security roles"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.3"
+    internal_label: "Duty separation"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.4"
+    internal_label: "Management enforcement"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.5"
+    internal_label: "Authority contacts"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.6"
+    internal_label: "Security community contacts"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.7"
+    internal_label: "Threat intelligence"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.8"
+    internal_label: "Security in projects"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.9"
+    internal_label: "Asset inventory"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.10"
+    internal_label: "Acceptable asset use"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.11"
+    internal_label: "Asset return"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.12"
+    internal_label: "Information classification"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.13"
+    internal_label: "Information labelling"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.14"
+    internal_label: "Information transfer"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.15"
+    internal_label: "Access governance"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.16"
+    internal_label: "Identity lifecycle"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.17"
+    internal_label: "Authentication information"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.18"
+    internal_label: "Access-right lifecycle"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.19"
+    internal_label: "Supplier security"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.20"
+    internal_label: "Supplier agreements"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.21"
+    internal_label: "ICT supply chain"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.22"
+    internal_label: "Supplier monitoring/change"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.23"
+    internal_label: "Cloud governance"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.24"
+    internal_label: "Incident readiness"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.25"
+    internal_label: "Event triage"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.26"
+    internal_label: "Incident response"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.27"
+    internal_label: "Incident learning"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.28"
+    internal_label: "Evidence collection"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.29"
+    internal_label: "Security during disruption"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.30"
+    internal_label: "ICT continuity readiness"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.31"
+    internal_label: "Legal/contract obligations"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.32"
+    internal_label: "Intellectual property"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.33"
+    internal_label: "Records protection"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.34"
+    internal_label: "Privacy/PII"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.35"
+    internal_label: "Independent security review"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.36"
+    internal_label: "Compliance checks"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.5.37"
+    internal_label: "Operating procedures"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.1"
+    internal_label: "Screening"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.2"
+    internal_label: "Engagement terms"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.3"
+    internal_label: "Awareness/education/training"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.4"
+    internal_label: "Disciplinary process"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.5"
+    internal_label: "Post-role responsibilities"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.6"
+    internal_label: "Confidentiality commitments"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.7"
+    internal_label: "Remote work"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.6.8"
+    internal_label: "Event reporting"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.1"
+    internal_label: "Physical boundary"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.2"
+    internal_label: "Physical entry"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.3"
+    internal_label: "Office/room security"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.4"
+    internal_label: "Physical monitoring"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.5"
+    internal_label: "Environmental threats"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.6"
+    internal_label: "Secure-area work"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.7"
+    internal_label: "Clear desk/screen"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.8"
+    internal_label: "Equipment placement/protection"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.9"
+    internal_label: "Off-premises assets"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.10"
+    internal_label: "Storage media"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.11"
+    internal_label: "Supporting utilities"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.12"
+    internal_label: "Cabling security"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.13"
+    internal_label: "Equipment maintenance"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.7.14"
+    internal_label: "Secure disposal/reuse"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.1"
+    internal_label: "Endpoint security"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.2"
+    internal_label: "Privileged access"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.3"
+    internal_label: "Access restriction"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.4"
+    internal_label: "Source-code access"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.5"
+    internal_label: "Secure authentication"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.6"
+    internal_label: "Capacity management"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.7"
+    internal_label: "Malware protection"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.8"
+    internal_label: "Technical vulnerabilities"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.9"
+    internal_label: "Configuration management"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.10"
+    internal_label: "Information deletion"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.11"
+    internal_label: "Data masking"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.12"
+    internal_label: "Data leakage prevention"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.13"
+    internal_label: "Backup/recovery"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.14"
+    internal_label: "Processing redundancy"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.15"
+    internal_label: "Logging"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.16"
+    internal_label: "Monitoring"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.17"
+    internal_label: "Time synchronization"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.18"
+    internal_label: "Privileged utilities"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.19"
+    internal_label: "Operational software installation"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.20"
+    internal_label: "Network security"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.21"
+    internal_label: "Network services"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.22"
+    internal_label: "Network segregation"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.23"
+    internal_label: "Web filtering"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.24"
+    internal_label: "Cryptography"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.25"
+    internal_label: "Secure development lifecycle"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.26"
+    internal_label: "Application security requirements"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.27"
+    internal_label: "Secure architecture/engineering"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.28"
+    internal_label: "Secure coding"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.29"
+    internal_label: "Security testing"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.30"
+    internal_label: "Outsourced development"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.31"
+    internal_label: "Environment separation"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.32"
+    internal_label: "Change management"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.33"
+    internal_label: "Test information"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
+  - control_id: "A.8.34"
+    internal_label: "Audit-test protection"
+    applicable: TO_BE_CONFIRMED
+    justification: TBD
+    necessary_control_ref: TBD
+    implementation_ref: TBD
+    owner: TBD
+    evidence_sources: []
+    test_criteria: []
+    status: NOT_TESTED
