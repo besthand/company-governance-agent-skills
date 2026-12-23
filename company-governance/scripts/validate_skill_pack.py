@@ -17,6 +17,11 @@ ids=re.findall(r'^  - id: "(A\.[5-8]\.\d+)"',at,re.M)
 if len(ids)!=93 or len(set(ids))!=93: errors.append(f'annex controls count={len(ids)}, expected 93')
 expected=[f'A.5.{i}' for i in range(1,38)]+[f'A.6.{i}' for i in range(1,9)]+[f'A.7.{i}' for i in range(1,15)]+[f'A.8.{i}' for i in range(1,35)]
 if set(ids)!=set(expected): errors.append('Annex A ID set mismatch')
+catalog=(root/'company-governance/assets/governance-template/registers/control-catalog.yaml').read_text()
+if not catalog.startswith('document_control:') or catalog.partition('\nversion: ')[2].strip() != at.removeprefix('version: ').strip():
+    errors.append('control catalog differs from Annex A registry')
+if at.count('    human_approval_trigger:') != 93:
+    errors.append('incomplete approval triggers')
 # 16 documented info entries
 di=(root/'company-governance/references/iso27001/documented-information-register.yaml').read_text()
 dids=re.findall(r'^  - id: "(DI-\d+)"',di,re.M)
@@ -32,5 +37,5 @@ for m in re.finditer(r'template: "records/([^"]+)"',ct):
     if not (root/'company-governance/assets/governance-template/records'/m.group(1)).exists(): errors.append('missing record template '+m.group(1))
 print('FAIL' if errors else 'PASS')
 for e in errors: print('ERROR:',e)
-if not errors: print('clauses=25 controls=93 documented_information=16 soa=93')
+if not errors: print('clauses=25 controls=93 catalog=93 documented_information=16 soa=93')
 sys.exit(1 if errors else 0)

@@ -1,0 +1,54 @@
+{
+  "request": {
+    "id": "DEMO-1",
+    "agent": "agent:devops",
+    "action": "deploy",
+    "environment": "production",
+    "target": "demo/api",
+    "revision": "build-42",
+    "policy_version": "policy-3"
+  },
+  "authority": "HUMAN_APPROVAL_REQUIRED",
+  "risk": "high",
+  "reserved": false,
+  "requester": "human:requester",
+  "owner": "human:service-owner",
+  "scope": "scope-1",
+  "risk_ref": "R-12",
+  "soa_version": "SoA-2",
+  "ticket": "CHG-1",
+  "audit_sink": "audit/demo",
+  "retention": "RET-1",
+  "controls": {
+    "A.8.32": "change-policy-2",
+    "A.8.29": "test-policy-1"
+  },
+  "valid_from": "2026-01-01T10:00:00Z",
+  "expires": "2026-01-01T11:00:00Z",
+  "approval": {
+    "actor": "human:reviewer",
+    "kind": "human",
+    "decision": "APPROVED",
+    "at": "2026-01-01T09:55:00Z",
+    "request": {
+      "id": "DEMO-1",
+      "agent": "agent:devops",
+      "action": "deploy",
+      "environment": "production",
+      "target": "demo/api",
+      "revision": "build-42",
+      "policy_version": "policy-3"
+    },
+    "record": "approval/7"
+  },
+  "pre_checks": [],
+  "post_checks": [
+    "canary"
+  ],
+  "evidence": {
+    "reviewed_build": "demo/reviewed_build",
+    "tests": "demo/tests",
+    "rollback": "demo/rollback",
+    "recovery": "demo/recovery"
+  }
+}

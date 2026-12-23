@@ -1,0 +1,21 @@
+{
+  "request": {
+    "id": "DEMO-1",
+    "agent": "agent:devops",
+    "action": "deploy",
+    "environment": "production",
+    "target": "demo/api",
+    "revision": "build-42",
+    "policy_version": "policy-3"
+  },
+  "ticket": "CHG-1",
+  "run_id": "run-87",
+  "executed_at": "2026-01-01T10:01:00Z",
+  "result": "PASS",
+  "evidence": {
+    "deployed_digest": "demo/deployed_digest",
+    "health": "demo/health",
+    "monitoring": "demo/monitoring",
+    "canary": "demo/canary"
+  }
+}

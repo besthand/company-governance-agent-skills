@@ -2,6 +2,14 @@
 
 這是一套讓 AI Agent 能實際執行 **ISO/IEC 27001:2022 + Amd 1:2024** 治理工作的 Agent Skills Pack。它不是 GRC SaaS，也不自己實作 IAM、CI/CD、SIEM 或 Cloud Security；它把 ISO 27001 的管理系統要求、文件／記錄、風險處理、SoA、93 個 Annex A reference controls、稽核與改善流程，轉成 Agent 可以逐項執行的規格。
 
+## 開發、維運與內控作業
+
+先閱讀[作業前檢查與結案契約](company-governance/references/workflows/action-contract.md)。開發與維運 Agent 各自取得單次授權，治理 Agent 管理權責與文件，查核 Agent 依原生紀錄驗證。共提供 14 類作業的最低證據欄位，另可由組織政策加上必要檢查。
+
+例如修改發票匯出功能時，開發者先測試跨客戶存取會被拒絕，合併時核對獨立審查與測試版本，部署時重新核對核准、成品與回復計畫。只有實際部署版本與監控結果都符合驗收條件，才可提出結案。
+
+本套件提供操作指引與離線判斷程式。部署前須將權限、核准、證據與工具呼叫接到受控執行器。單獨載入 Skill 無法限制平台權限，也無法證明組織符合標準。
+
 ## v0.2 新增內容
 
 - Clause 4–10 共 25 個不可排除的 ISMS 要求，逐項定義 Agent action、輸出、Evidence、Human approval。

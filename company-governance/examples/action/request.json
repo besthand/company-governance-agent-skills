@@ -1,0 +1,9 @@
+{
+  "id": "DEMO-1",
+  "agent": "agent:devops",
+  "action": "deploy",
+  "environment": "production",
+  "target": "demo/api",
+  "revision": "build-42",
+  "policy_version": "policy-3"
+}
