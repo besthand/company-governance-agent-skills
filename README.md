@@ -1,223 +1,143 @@
-# Company Governance Agent Skills v0.4
+# Company Governance Agent Skills
 
-這是一套讓 AI Agent 能實際執行 **ISO/IEC 27001:2022 + Amd 1:2024** 治理工作的 Agent Skills Pack。它不是 GRC SaaS，也不自己實作 IAM、CI/CD、SIEM 或 Cloud Security；它把 ISO 27001 的管理系統要求、文件／記錄、風險處理、SoA、93 個 Annex A reference controls、稽核與改善流程，轉成 Agent 可以逐項執行的規格。
+用 AI Agent 管理公司的資訊安全工作。這套工具提供 19 個 Skills，協助團隊依照 **ISO/IEC 27001:2022（含 2024 年修訂）** 建立資訊安全管理系統（ISMS），從盤點風險、分派工作到查驗結果，逐步累積稽核所需的紀錄。
 
-## v0.4 自動化與驗證準備
+舉例來說，開發團隊把一個 Agent 調到新專案時，可以請 AI 比對異動前後的權限，找出應該撤銷的存取權，並安排另一位查驗者確認舊權限已失效。日後接受稽核時，團隊就能從工作紀錄查到誰核准了異動、平台做了哪些變更，以及查驗結果。
 
-新增六個 Skills，從工具盤點、平台整合、排程、告警、工作分派到驗證準備共用同一套任務與證據識別碼。詳見 [操作手冊與範例](company-governance/references/automation.md)。
+[快速開始](#快速開始) · [使用範例](#使用範例) · [ISO 27001 流程對照](#iso-27001-流程對照) · [依工作選擇 Skills](#依工作選擇-skills) · [檢查紀錄與準備稽核](#檢查紀錄與準備稽核)
 
-- 在專案根目錄執行 `python -m unittest tests.test_automation -v` 可用隔離資料演練交接流程。
-- 從 v0.3 升級時新增 `records/automation.yaml`，依手冊關聯既有營運與證據紀錄。原有檢查可獨立執行。
-- `company-governance/scripts/automation_review.py` 可產生九區內部查核索引和缺口清單。實際操作、排程與通知由有權限的 Runtime 及平台執行，查核工具不自行連線。
+## 快速開始
 
-## AI 組織治理
+### 1. 讓 Agent 載入需要的 Skills
 
-從 [Agent 操作手冊](company-governance/references/agent-operations.md) 開始。新版將任用、權限、能力、風險及證據連到同一份正式資料。範本預設所有代理為 CANDIDATE，無人取得操作權。19 個 Skills 可按職務選用，平台仍須負責身分、權限與不可由代理改寫的稽核紀錄。
-
-- 測試環境使用 Python 3.12。先執行 `python -m pip install -r requirements.txt`。若只安裝基礎 Skill，執行腳本的環境也需要 PyYAML 6.0.3。
-- 在專案根目錄執行 `python -m unittest discover -v`。隔離測試會建立暫時名冊、委任、SoA、條款與證據，包含合法部署、拒絕自批、過期證據及調職退役等案例。
-- 從 v0.2 升級時保留原有資料與歷史，先在副本比對新版範本。加入 action-decisions、evidence、clause-reviews，補齊角色、任用、評測、核准、處理計畫、SoA 與[管理審查和內稽文件標頭](company-governance/references/agent-operations.md#6-最高管理階層與內稽紀錄)欄位，再審查更新後的控制判準。不要用範本覆蓋正式資料。
-- 既有 readiness 只驗證檔案、ID 集合與占位文字。正式資料請另跑 operational。兩者都不會連線查驗實際平台，也無法宣稱通過 ISO 驗證。
-
-## 管理系統基礎
-
-- Clause 4–10 共 25 個不可排除的 ISMS 要求，逐項定義 Agent action、輸出、Evidence、Human approval。
-- 完整 documented-information register，明確區分「標準明文要求保留／維持的 documented information」與「為了有效運作常用但不是明文強制的 supporting artifact」。
-- Clause 7.5 文件控制完整生命週期：識別、版本、格式、審查、核准、發布、存取、外部來源、保存、變更、淘汰。
-- 93 個 Annex A reference controls 全數納入 machine-readable registry；每項都有用途、Agent 執行方式、常見 evidence、test method 與 SoA 決策欄位。
-- ISMS 四階段工作流：Establish → Operate → Evaluate → Improve。
-- 20+ 份可直接使用的治理與記錄模板。
-- `validate_skill_pack.py` 與 `validate_governance_repo.py`，檢查 25 clauses、93 controls、SoA、documented information 與 placeholder/readiness 狀態。
-
-> 本 Skill Pack 使用原創摘要與操作規格，不取代 ISO/IEC 27001:2022 正版標準。正式導入與稽核應持有合法版本的標準文本。
-
-## 19 個 Skills
-
-| Skill | 角色 | 用途 |
-|---|---|---|
-| `company-governance` | 所有 Agent | Base Skill；ISO 27001 執行入口、Authority、Documented Information、Evidence、SoA |
-| `ai-ciso-governance` | AI Executive / CISO | 建立與維持 ISMS、Risk/SoA、Objectives、Management Review、工作分派 |
-| `secure-development` | Developer / AppSec | Secure SDLC、Change、Testing、Source、Test Data、Evidence |
-| `infrastructure-security` | DevOps / Security | IAM、Secrets、Cloud、Config、Logging、Backup、Network、Vulnerability |
-| `continuous-assurance` | Assurance | Control Testing、Finding、CAPA、Audit Preparation，不取代獨立 Internal Audit |
-| `ai-organization-governance` | 組織管理 | 職務、委任、主管、覆核及職責分離 |
-| `ai-agent-lifecycle` | Agent 人事 | 任用、調職、停權、復權及退役 |
-| `ai-agent-competency` | 能力評測 | 版本綁定、情境測試及資格複評 |
-| `ai-agent-security` | 代理安全 | 模型、工具、記憶、供應鏈與隔離 |
-| `evidence-management` | 證據管理 | 來源、完整性、時效與獨立驗證 |
-| `risk-management` | 風險管理 | 評估、處理、剩餘風險與 SoA |
-| `incident-continuity-management` | 事件應變 | 停權、通報、備援與復原演練 |
-| `legal-supplier-compliance` | 法遵、供應商 | 適用法規、契約、供應鏈及退場 |
-| `capability-discovery` | 工具盤點 | 確認 Skills、MCP、Connector 與 API 的可用範圍 |
-| `platform-integration` | 平台整合 | 操作預檢、執行、原生結果讀回 |
-| `governance-automation` | 治理排程 | 事件、週期、漏跑、有限重試 |
-| `notification-management` | 通報 | 回執、備援與升級 |
-| `governance-task-orchestration` | 任務協調 | 跨角色分派、人工接手及複測 |
-| `iso27001-certification-readiness` | 驗證準備 | 第一及第二階段模擬稽核、證據索引、後續追蹤 |
-
-所有角色都必須先載入 `company-governance`。
-
-## Skill 與真正強制控制的關係
-
-```text
-Canonical Governance Repository
-        ↓
-Agent Skills（告訴 Agent 怎麼做）
-        ↓
-Git / CI/CD / IAM / Cloud / Secrets / Monitoring（真正強制）
-        ↓
-Native Evidence
-        ↓
-Continuous Assurance / Independent Audit
-```
-
-不要把 Skill 文字當成 Security Boundary。禁止操作應盡可能同時由 Runtime Tool Policy、Cloud IAM、Git Ruleset、CI Gate 或其他平台權限強制。
-
-## Quick Start
-
-### 1. 安裝 Skills
-
-把基礎及所需職務的 Skill 目錄放進 Agent Runtime 支援的 Skills 路徑。
-
-### 2. 建立公司的 Canonical Governance Repository
-
-從專案根目錄建立獨立的草稿目錄，將輸出的路徑交給 Runtime。正式上線前，將資料移至有權限管理及版本控制的公司治理庫。
+下載並解壓縮[完整專案](https://github.com/besthand/company-governance-agent-skills/archive/refs/heads/main.zip)，或使用 Git 取得檔案。
 
 ```bash
-export COMPANY_GOVERNANCE_ROOT="$(mktemp -d ../isms-draft.XXXXXXXX)"
+git clone https://github.com/besthand/company-governance-agent-skills.git
+cd company-governance-agent-skills
+```
+
+將 [`company-governance`](company-governance/SKILL.md) 和需要的職務資料夾放進 Agent 平台指定的 Skills 目錄。請複製整個資料夾，保留裡面的腳本、範本與參考文件。每個 Agent 都要先載入 `company-governance`，再依任務選用其他 Skills。
+
+第一次導入時，建議再載入 `ai-ciso-governance` 和 `risk-management`。這三個 Skills 就能協助你界定管理範圍、盤點風險並擬定處理計畫。
+
+### 2. 建立公司專用的治理資料夾
+
+將公司的政策、名冊和稽核紀錄放在獨立且有存取限制的位置。**請勿將公司資料提交到公開的 Skills 專案。**
+
+第一次試用時，可在專案根目錄執行以下 Bash 指令。每次執行都會在專案旁建立一份新的草稿。若已有治理資料夾，請直接使用原本的路徑。
+
+```bash
+COMPANY_GOVERNANCE_ROOT="$(mktemp -d "$PWD/../isms-draft.XXXXXXXX")"
+export COMPANY_GOVERNANCE_ROOT
 cp -R company-governance/assets/governance-template/. "${COMPANY_GOVERNANCE_ROOT:?}/"
 echo "$COMPANY_GOVERNANCE_ROOT"
 ```
 
-### 3. 先執行結構檢查
+在 Agent 平台將 `COMPANY_GOVERNANCE_ROOT` 設為上面輸出的路徑，並確認 Agent 能依職務讀寫該位置。若平台無法設定環境變數，可在任務中明確指定資料夾。日後請持續使用同一份資料。
+
+| 資料夾 | 存放內容 |
+|---|---|
+| `governance/` | 資安政策、風險評估方法與作業程序 |
+| `registers/` | 資產、Agent、供應商、風險清冊和適用性聲明書 |
+| `records/` | 授權決策、查驗結果、證據索引、稽核與改善紀錄 |
+
+### 3. 交給 AI 第一個任務
+
+將下列範例改成公司的實際情況，貼給 Agent。初次盤點不需要正式系統的寫入權限。
+
+> 我們經營一項雲端訂閱服務，使用 GitHub 管理程式碼，由 AI Agent 協助開發和部署。請先載入 company-governance、ai-ciso-governance 和 risk-management，讀取指定的治理資料夾。先列出需要我確認的業務範圍、資料類型、服務商及責任分工，再草擬 ISMS 範圍與第一版風險清冊。請標明哪些內容已有依據、哪些仍待確認，暫時不要修改任何平台設定。
+
+拿到草稿後，先確認範圍、負責人和風險評估準則，再請 Agent 擬定處理計畫及適用性聲明書（SoA）。範本中的 Agent 預設為候選狀態，完成能力評測與授權後才能啟用。詳見 [Agent 任用與授權手冊](company-governance/references/agent-operations.md)。
+
+## 使用範例
+
+### 檢查 GitHub 權限
+
+> 請用 capability-discovery 和 platform-integration 盤點目前可讀取的 GitHub 組織與儲存庫。比對核准名冊和實際權限，列出多餘權限、查不到的範圍、證據來源與建議處理人。這次只查詢，不變更權限。
+
+### 安排定期查核與告警
+
+> 請用 governance-automation 和 notification-management 規劃每週備份查核。分開列出備份成功與實際還原測試的證據。若排程漏跑或通知無人回覆，請指定備援管道與接手人。先提供排程草案，等我核准後再啟用。
+
+### 準備 ISO 27001 驗證
+
+> 請用 iso27001-certification-readiness 和 evidence-management 檢查最近一季的治理紀錄。分別列出第一階段要補的文件，以及第二階段可供抽查的營運證據。對缺少或已過期的證據，請列出負責人、期限與複查方式，先不要對外傳送資料。
+
+實際查詢、變更、排程與通知需要平台提供相應的 Connector、MCP 工具或 API 及授權。缺少權限時，Agent 可以先整理缺口、準備操作指引並安排後續查驗。平台管理者仍須設定存取限制、核准流程和日誌保護。
+
+## ISO 27001 流程對照
+
+可從公司目前最需要的工作開始。若要建立完整的 ISMS，則需處理第 4 至 10 章的所有要求。
+
+| 你要完成的工作 | 對應條款 | 可以請 Agent 整理的成果 |
+|---|---|---|
+| [界定管理範圍](company-governance/references/workflows/establish-isms.md) | 第 4 章　組織處境 | 服務與資料邊界、利害關係人需求、氣候變遷相關性判斷 |
+| 分配決策與執行責任 | 第 5 章　領導 | 資安政策草案、職務權限表、須由管理階層決定的事項 |
+| 評估風險並選擇控制措施 | 第 6 章　規劃 | 風險清冊、處理計畫、SoA、資安目標與變更計畫 |
+| 準備資源與管理文件 | 第 7 章　支援 | 人員訓練紀錄、Agent 能力評測、溝通計畫、文件版本與保存期限 |
+| [執行日常控管](company-governance/references/workflows/operate-isms.md) | 第 8 章　運作 | 權限查核、部署紀錄、供應商管理、風險重評與事件處置 |
+| [評估成效](company-governance/references/workflows/evaluate-isms.md) | 第 9 章　績效評估 | 監測結果、內部稽核抽樣資料、管理審查議程與待決事項 |
+| [追蹤改善](company-governance/references/workflows/improve-isms.md) | 第 10 章　改善 | 缺失原因、矯正措施、負責人、期限及成效複查 |
+
+### 附錄 A 的 93 項控制措施怎麼用？
+
+先依風險、法規與契約決定需要哪些控制措施，再與[附錄 A 控制清單](company-governance/references/iso27001/annex-a-control-registry.yaml)逐項比對。將納入與排除的理由、實施狀態及證據來源記在 [SoA](company-governance/assets/governance-template/registers/soa.yaml)。公司可以增加清單以外的必要控制，無須一律實施全部 93 項。
+
+| 類別 | 常見工作 |
+|---|---|
+| A.5 組織控制（37 項） | 分離申請與核准職責、管理供應商、處理資安事件 |
+| A.6 人員控制（8 項） | 管理人員任用、保密、訓練與離職；另為 Agent 設計資格評測、停權與退役程序 |
+| A.7 實體控制（14 項） | 安排門禁抽查、追蹤設備保管、確認雲端服務商的查驗報告涵蓋哪些場地 |
+| A.8 技術控制（34 項） | 管理特權、備份與還原、日誌、安全開發及部署 |
+
+AI 可以協調人員與組織工作。真人的聘用、保密及訓練義務仍須依實際情況處理，並與 Agent 的評測紀錄分開保存。
+
+## 依工作選擇 Skills
+
+下表列出各 Skill 最常支援的流程。點選名稱即可查看操作說明。
+
+| Skill | 適合交給它的工作 | 主要對應 |
+|---|---|---|
+| [company-governance](company-governance/SKILL.md) | 讀取公司政策、確認授權、追溯風險與證據 | 第 4–10 章 |
+| [ai-ciso-governance](ai-ciso-governance/SKILL.md) | 統籌 ISMS、分派改善工作、準備管理審查 | 5、6、9.3、10 |
+| [ai-organization-governance](ai-organization-governance/SKILL.md) | 設定職責、代理關係及獨立覆核 | 5.3、A.5.2–A.5.4 |
+| [risk-management](risk-management/SKILL.md) | 評估風險、選擇控制措施、維護 SoA | 6.1、8.2–8.3 |
+| [legal-supplier-compliance](legal-supplier-compliance/SKILL.md) | 追蹤法規、隱私、契約與供應商責任 | 4.2、A.5.19–A.5.23、A.5.31–A.5.34 |
+| [ai-agent-lifecycle](ai-agent-lifecycle/SKILL.md) | 辦理 Agent 任用、調職、停權與退役 | A.5.16、A.5.18 |
+| [ai-agent-competency](ai-agent-competency/SKILL.md) | 設計職務測試，追蹤人員與 Agent 各自的能力紀錄 | 7.2–7.3、A.6.3 |
+| [ai-agent-security](ai-agent-security/SKILL.md) | 審查模型、工具、記憶及資料存取風險 | 8.1、A.5.21、A.8.3 |
+| [secure-development](secure-development/SKILL.md) | 追蹤安全需求、程式碼審查、測試與發布 | A.8.25–A.8.33 |
+| [infrastructure-security](infrastructure-security/SKILL.md) | 檢查雲端設定、弱點、備份及日誌 | A.8.8–A.8.9、A.8.13–A.8.16 |
+| [incident-continuity-management](incident-continuity-management/SKILL.md) | 分級處理事件、安排備援與復原演練 | A.5.24–A.5.30 |
+| [capability-discovery](capability-discovery/SKILL.md) | 盤點可用工具、授權範圍與缺口 | 7.1、8.1 |
+| [platform-integration](platform-integration/SKILL.md) | 執行已授權的操作，向平台查證實際結果 | 8.1、A.8.32 |
+| [governance-automation](governance-automation/SKILL.md) | 規劃週期查核、偵測漏跑、安排補查 | 8.1、9.1 |
+| [notification-management](notification-management/SKILL.md) | 管理通報對象、回執與逾時升級 | 7.4、A.6.8 |
+| [governance-task-orchestration](governance-task-orchestration/SKILL.md) | 協調跨角色任務、人工接手與複查 | 5.3、8.1、10.2 |
+| [evidence-management](evidence-management/SKILL.md) | 查驗證據來源、有效期、完整性與保存方式 | 7.5、9.1、A.5.28 |
+| [continuous-assurance](continuous-assurance/SKILL.md) | 定期查核控制成效，追蹤缺失與複測 | 9.1、10.2 |
+| [iso27001-certification-readiness](iso27001-certification-readiness/SKILL.md) | 模擬稽核、整理證據索引及追蹤待補項目 | 9.2–9.3、10.2 |
+
+## 檢查紀錄與準備稽核
+
+若要使用離線檢查工具，請在專案根目錄準備 Python 3.12 環境，並在同一個終端機設定好 `COMPANY_GOVERNANCE_ROOT`。第一次使用時，先安裝相依套件，再檢查資料夾結構。
 
 ```bash
-python company-governance/scripts/validate_skill_pack.py
+python -m pip install -r requirements.txt
 python company-governance/scripts/validate_governance_repo.py \
-  --root "$COMPANY_GOVERNANCE_ROOT" --mode structure
+  --root "${COMPANY_GOVERNANCE_ROOT:?}" --mode structure
 ```
 
-### 4. 依 `references/workflows/establish-isms.md` 建立 ISMS
+剛複製的範本應能通過 `structure`。把指令最後的模式換成 `readiness`，可以找出仍含 `TBD` 或 `TO_BE_CONFIRMED` 的文件。等到有正式核准、營運與查驗紀錄後，再使用 `operational` 檢查風險、控制措施、條款與證據之間的關聯。
 
-順序：Context → Interested Parties → Scope → Leadership → Risk Method → Risk Assessment → Risk Treatment → SoA → Objectives → Resources/Competence/Communication → Document Control。
-
-### 5. 進入日常運作
-
-Agent 依 `operate-isms.md` 執行 Change、Risk Reassessment、Applicable Controls、Incident、Supplier、Backup、Logging 等工作並留下 native evidence。
-
-### 6. 評估與改善
-
-- `evaluate-isms.md`：9.1 Monitoring、9.2 Internal Audit、9.3 Management Review。
-- `improve-isms.md`：10.1 Continual Improvement、10.2 Nonconformity / Corrective Action。
-
-## Validation 與 Readiness 範圍
-
-`structure` 檢查最低必要檔案與既有 SoA 檢查；`readiness` 另遞迴檢查 Canonical Governance Repository 中 `governance/`、`registers/`、`records/` 的 `.md`、`.yaml`、`.yml` 檔案，任何 `TBD` 或 `TO_BE_CONFIRMED` 都會回傳 `status=FAIL`，exit code 為 `1`。通過時為 `status=PASS`，exit code 為 `0`。
-
-- supporting records（例如 Context、Interested Parties、Roles/Authority）只要存在，就在 readiness 範圍內，不限於 structure 的最低必要清單。
-- `governance/topics/` 中實際存在的文件視為已選用的正式政策；不要求建立所有 topic policies。尚未選用的範本應留在 Skill assets，或放在上述三個正式狀態目錄以外的 `templates/`。
-- `README.md` 是使用說明，不檢查其中教學用的 placeholder；上述三個目錄以外的 Skill assets、references 與 templates 也不掃描。正式法律／合規記錄若放在 `records/` 等正式目錄，仍會檢查。
-- readiness 不接受上述三個正式目錄或其內的符號連結（包含失效連結），會明確回傳 `FAIL`，避免遺漏連結目錄或讀取外部檔案；請使用實際的正式文件／記錄。
-- placeholder 檢查通過不代表核准、證據有效性、控制有效性或 ISO conformity 已被驗證。
+如需整理稽核資料，請依[自動化操作手冊](company-governance/references/automation.md)填好任務與通知紀錄，再指定一個位於治理資料夾外、尚未存在的 ZIP 檔名。
 
 ```bash
-python company-governance/scripts/validate_governance_repo.py \
-  --root "$COMPANY_GOVERNANCE_ROOT" --mode readiness
-
-# 從 Skill Pack repo 根目錄執行完整回歸測試
-python -m unittest discover -v
+python company-governance/scripts/automation_review.py \
+  --root "${COMPANY_GOVERNANCE_ROOT:?}" --index-zip ../internal-review.zip
 ```
 
-### 正式紀錄檢查與授權預檢
+ZIP 內含九個分類的**內部查核索引**，列出文件路徑、控制措施、證據編號與缺口。工具不會複製原始文件或日誌。看到 `GAPS` 時，請先查看第 09 區的 `review.json`，再請 Agent 分派補件或複查工作。
 
-```bash
-python company-governance/scripts/agent_policy.py --root "$COMPANY_GOVERNANCE_ROOT"
-python company-governance/scripts/agent_policy.py --root "$COMPANY_GOVERNANCE_ROOT" --request request.yaml
-python company-governance/scripts/validate_governance_repo.py --root "$COMPANY_GOVERNANCE_ROOT" --mode operational
-```
-
-request.yaml 欄位及外部平台執行條件見[手冊第 3 節](company-governance/references/agent-operations.md)。原始範本只應通過 structure。預檢拒絕與資料失敗會以非零狀態結束。L3 需要不同身分及職務的覆核，L4 保留決策不能用工具預檢代替。只允許平台從可信快照執行，不接受代理提交的自製授權檔。
-
-## Documented Information
-
-完整清單請讀：
-
-`company-governance/references/iso27001/documented-information-register.yaml`
-
-核心包括：ISMS Scope、Information Security Policy、Risk Assessment Process、Risk Treatment Process、SoA、Objectives、Competence Evidence、Operational Control Evidence（必要程度）、Risk Assessment Results、Risk Treatment Results、Monitoring/Measurement Results、Internal Audit Programme/Results、Management Review Results、Nonconformity/Corrective Action Records。
-
-Clause 4.1/4.2、5.3、6.3、7.3、7.4 等雖不一定明文要求獨立文件，本 Skill 仍提供 operational record template，因為 Agent 必須有可稽核的狀態，不能把治理存在聊天記憶裡。
-
-## Annex A
-
-`annex-a-control-registry.yaml` 含 93 個 controls。Agent 必須：
-
-1. 從 Risk Treatment 得到 necessary controls；
-2. 與 Annex A 全部 93 項做 completeness comparison；
-3. 在 SoA 記錄 applicable / not-applicable 及 justification；
-4. applicable control 定義 implementation、owner、evidence source、test criteria；
-5. 只有 Evidence 通過 test criteria 才能標 `PASS`。
-
-不是 93 項全部強制實作。
-
-## Human Approval Boundary
-
-預設真人保留：ISMS Scope 最終核准、頂層 Policy 核准、重大 Residual Risk Acceptance、Risk Appetite 修改、法律／客戶通報、重大破壞性 Production Action、重大 Privileged Architecture Change、ISO Certification/Conformity 對外宣稱。
-
-## Hermes Agent
-
-Hermes 適合把角色做成長期 Profiles，例如：
-
-```text
-ciso       → company-governance + ai-ciso-governance
-developer  → company-governance + secure-development
-devops     → company-governance + infrastructure-security
-security   → company-governance + infrastructure-security
-assurance  → company-governance + continuous-assurance
-```
-
-`company-governance` 應由受控 Git source 提供，不允許 Profile 自行改寫後立即生效。不同 Profile 不應共用 Production Credential 或 Memory namespace。
-
-## OpenClaw
-
-OpenClaw 適合把 Governance 對應到 per-Agent Workspace、Sandbox 與 Tool Policy：
-
-```text
-Developer → source/git/test only; no production/IAM
-DevOps    → infra/staging/logs; production actions follow approval path
-Security  → read security telemetry + scoped containment
-Assurance → read-only evidence + finding write access
-```
-
-Skill 定義 Authority；OpenClaw Tool Policy / Sandbox 才是實際執行邊界。
-
-## Hermes vs OpenClaw（針對本專案適配）
-
-| 能力 | Hermes Agent | OpenClaw |
-|---|---:|---:|
-| Agent Skills | ★★★★★ | ★★★★★ |
-| 本 Skill Pack 相容性 | 很高 | 很高 |
-| 長期 Agent | ★★★★★ | ★★★★★ |
-| 多角色／多 Agent | ★★★★☆ | ★★★★★ |
-| Agent 隔離 | ★★★★☆ | ★★★★★ |
-| Per-Agent Tool Policy | ★★★★☆ | ★★★★★ |
-| Sandbox | ★★★★☆ | ★★★★★ |
-| Authority Boundary | 可實作 | 原生結構更接近 |
-| Agent-to-Agent | 有 | ★★★★★ |
-| Sub-agent Delegation | 有 | ★★★★★ |
-| Skills Progressive Loading | ★★★★★ | ★★★★☆ |
-| Agent 自我學習／Skill 演進 | ★★★★★ | ★★★★☆ |
-| ISO 治理底座適合度 | ★★★★☆ | ★★★★★ |
-| 個人長期 AI 員工 | ★★★★★ | ★★★★☆ |
-
-這是針對本架構的適配比較，不是產品通用排名。
-
-## 不應這樣使用
-
-- 不要把 Agent memory 當 Risk Register、SoA、Approval 或 Audit Record。
-- 不要讓每個 Agent 各自複製一套公司 Policy。
-- 不要沒有 evidence 就標 PASS 或產生「87% compliant」。
-- 不要把特定產品、掃描頻率、SLA 當成 ISO 普遍要求。
-- 不要讓 AI CISO 自己接受重大 residual risk。
-- 不要把 Continuous Assurance Agent 當成獨立 Clause 9.2 auditor。
-- 不要因為 Skill Pack 完整，就宣稱公司已取得或符合認證。
+離線檢查只能核對已登錄的資料。最高管理階層仍須作成管理決策，內部稽核須維持客觀與公正。正式驗證由第三方驗證機構執行，通過工具檢查不代表已取得 ISO 27001 證書。
