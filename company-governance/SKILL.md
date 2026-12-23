@@ -9,7 +9,9 @@ This is the mandatory base skill for operational agents.
 
 ## 1. Locate the canonical governance repository
 
-Resolve in order: `COMPANY_GOVERNANCE_ROOT`, `./company-governance`, then an explicitly supplied location. If none exists, do not invent organization-specific governance state.
+Use the trusted COMPANY_GOVERNANCE_ROOT or an explicitly supplied canonical location. Require governance/, registers/ and records/ and confirm the organization and scope. Never use the Skill source or its bundled template as live company state. If absent or ambiguous, limit work to drafts and report missing bindings.
+
+For AI operations first read [Agent operations](references/agent-operations.md). Use its event routing table to load the relevant specialist skills. Assign the operator, accountable owner, distinct reviewer and escalation path before action. Keep human obligations and machine qualification separate.
 
 ## 2. Load the ISO execution model
 
@@ -37,6 +39,8 @@ Classify material actions as `AUTONOMOUS`, `AUTONOMOUS_NOTIFY`, `HUMAN_APPROVAL_
 
 Reserved human decisions include final ISMS scope/policy approval, material residual-risk acceptance, risk-appetite changes, legal/regulatory/customer breach notification, material destructive production actions, material privileged-access architecture changes, and certification/conformity representations.
 
+For machine actions apply the narrower policy in scripts/agent_policy.py. L0/L1 correspond to AUTONOMOUS, L2 to AUTONOMOUS_NOTIFY, L3 requires a separate approved reviewer within delegated boundaries, L4 remains HUMAN_APPROVAL_REQUIRED. PROHIBITED overrides all approvals. Never use L3 to bypass L4. A missing or failed preflight blocks delegated execution. A positive preflight still requires independent platform enforcement.
+
 ## 5. Manage documented information, not just files
 
 When creating/updating an ISMS document or record, apply Clause 7.5 controls: identity/title, owner, version, status, approver where required, date, format, access/classification, change history, retention/disposal, external-origin metadata where relevant. Use templates under `assets/governance-template/`.
@@ -56,3 +60,5 @@ Every material record should distinguish observed/source facts, AI analysis, pro
 ## 9. Finish with closure checks
 
 Before closing work verify: required documented information updated, approval captured, native evidence referenced, exception/finding recorded where needed, risk/SoA impact considered, and no unsupported compliance claim made.
+
+Run scripts/validate_governance_repo.py --mode operational --root "$COMPANY_GOVERNANCE_ROOT" for cross-record checks. Keep unresolved gaps visible. File checks alone never establish actual conformity or authorize actions.

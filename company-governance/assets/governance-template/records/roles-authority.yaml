@@ -8,5 +8,15 @@ document_control:
   classification: INTERNAL
   retention: TBD
   review_trigger: "planned interval or material change"
+  approval_ref: TBD
 roles: []
-reserved_human_decisions: []
+reserved_human_decisions:
+  - scope
+  - policy
+  - risk_appetite
+  - material_residual_risk
+  - external_notification
+  - destructive_production
+  - privilege_architecture
+  - conformity_claim
+  - management_review

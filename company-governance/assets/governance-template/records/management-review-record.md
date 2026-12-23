@@ -2,8 +2,10 @@
 id: MR-YYYY-NNN
 owner: Founder
 status: DRAFT
+approver: Founder
 prepared_by: agent:executive-ciso
 approval_status: PENDING
+approval_ref: TBD
 classification: INTERNAL
 review_date: TBD
 ---
@@ -46,6 +48,4 @@ TBD
 
 ## Top Management approval
 
-Approver: Founder
-Decision reference: TBD
-Approval status: PENDING
+Record approver, approval_ref and approval_status in the document header.

@@ -4,6 +4,7 @@ document_control:
   version: "0.1"
   status: DRAFT
   approver: TBD
+  approval_ref: TBD
   approval_status: PENDING
   classification: INTERNAL
   retention: TBD

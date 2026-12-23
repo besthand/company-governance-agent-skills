@@ -1,7 +1,9 @@
 ---
 id: AUD-RPT-YYYY-NNN
-status: FINAL
+status: DRAFT
 auditor: TBD
+competence_ref: TBD
+reporting_ref: TBD
 independence_statement: TBD
 classification: INTERNAL
 ---

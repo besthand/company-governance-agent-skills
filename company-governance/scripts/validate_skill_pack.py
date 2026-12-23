@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import re,sys
+from governance_data import read
 root=Path(__file__).resolve().parents[2]
 errors=[]
-# 5 skill files
-for d in ['company-governance','ai-ciso-governance','secure-development','infrastructure-security','continuous-assurance']:
-    p=root/d/'SKILL.md'
-    if not p.exists(): errors.append(f'missing {p}')
+skills = """company-governance ai-ciso-governance secure-development infrastructure-security
+continuous-assurance ai-organization-governance ai-agent-lifecycle ai-agent-competency
+ai-agent-security evidence-management risk-management incident-continuity-management
+legal-supplier-compliance""".split()
+for name in skills:
+    path = root / name / "SKILL.md"
+    if not path.is_file() or f"name: {name}\n" not in path.read_text():
+        errors.append(f"missing or invalid {path}")
 # 25 clause entries
 ct=(root/'company-governance/references/iso27001/clause-registry.yaml').read_text()
 clauses=re.findall(r'^  - clause: "([0-9.]+)"',ct,re.M)
@@ -17,6 +22,15 @@ ids=re.findall(r'^  - id: "(A\.[5-8]\.\d+)"',at,re.M)
 if len(ids)!=93 or len(set(ids))!=93: errors.append(f'annex controls count={len(ids)}, expected 93')
 expected=[f'A.5.{i}' for i in range(1,38)]+[f'A.6.{i}' for i in range(1,9)]+[f'A.7.{i}' for i in range(1,15)]+[f'A.8.{i}' for i in range(1,35)]
 if set(ids)!=set(expected): errors.append('Annex A ID set mismatch')
+catalog = read(root, "company-governance/references/iso27001/annex-a-control-registry.yaml")
+template_catalog = read(root, "company-governance/assets/governance-template/registers/control-catalog.yaml")
+if not template_catalog.pop("document_control", None):
+    errors.append("missing catalog document control")
+if catalog != template_catalog:
+    errors.append("template control catalog differs from registry")
+for key in ("agent_execution", "test_method"):
+    if len({str(row.get(key)) for row in catalog["controls"] if row.get(key)}) != 93:
+        errors.append(f"missing or repeated control-specific {key}")
 # 16 documented info entries
 di=(root/'company-governance/references/iso27001/documented-information-register.yaml').read_text()
 dids=re.findall(r'^  - id: "(DI-\d+)"',di,re.M)
@@ -32,5 +46,5 @@ for m in re.finditer(r'template: "records/([^"]+)"',ct):
     if not (root/'company-governance/assets/governance-template/records'/m.group(1)).exists(): errors.append('missing record template '+m.group(1))
 print('FAIL' if errors else 'PASS')
 for e in errors: print('ERROR:',e)
-if not errors: print('clauses=25 controls=93 documented_information=16 soa=93')
+if not errors: print('skills=13 clauses=25 controls=93 documented_information=16 soa=93')
 sys.exit(1 if errors else 0)

@@ -1,8 +1,17 @@
-# Company Governance Agent Skills v0.2
+# Company Governance Agent Skills v0.3
 
 這是一套讓 AI Agent 能實際執行 **ISO/IEC 27001:2022 + Amd 1:2024** 治理工作的 Agent Skills Pack。它不是 GRC SaaS，也不自己實作 IAM、CI/CD、SIEM 或 Cloud Security；它把 ISO 27001 的管理系統要求、文件／記錄、風險處理、SoA、93 個 Annex A reference controls、稽核與改善流程，轉成 Agent 可以逐項執行的規格。
 
-## v0.2 新增內容
+## v0.3 AI 組織治理
+
+從 [Agent 操作手冊](company-governance/references/agent-operations.md) 開始。新版將任用、權限、能力、風險及證據連到同一份正式資料。範本預設所有代理為 CANDIDATE，無人取得操作權。13 個 Skills 可按職務選用，平台仍須負責身分、權限與不可由代理改寫的稽核紀錄。
+
+- 測試環境使用 Python 3.12。先執行 `python -m pip install -r requirements.txt`。若只安裝基礎 Skill，執行腳本的環境也需要 PyYAML 6.0.3。
+- 在專案根目錄執行 `python -m unittest discover -v`。隔離測試會建立暫時名冊、委任、SoA、條款與證據，包含合法部署、拒絕自批、過期證據及調職退役等案例。
+- 從 v0.2 升級時保留原有資料與歷史，先在副本比對新版範本。加入 action-decisions、evidence、clause-reviews，補齊角色、任用、評測、核准、處理計畫、SoA 與[管理審查和內稽文件標頭](company-governance/references/agent-operations.md#6-最高管理階層與內稽紀錄)欄位，再審查更新後的控制判準。不要用範本覆蓋正式資料。
+- 既有 readiness 只驗證檔案、ID 集合與占位文字。正式資料請另跑 operational。兩者都不會連線查驗實際平台，也無法宣稱通過 ISO 驗證。
+
+## 管理系統基礎
 
 - Clause 4–10 共 25 個不可排除的 ISMS 要求，逐項定義 Agent action、輸出、Evidence、Human approval。
 - 完整 documented-information register，明確區分「標準明文要求保留／維持的 documented information」與「為了有效運作常用但不是明文強制的 supporting artifact」。
@@ -14,7 +23,7 @@
 
 > 本 Skill Pack 使用原創摘要與操作規格，不取代 ISO/IEC 27001:2022 正版標準。正式導入與稽核應持有合法版本的標準文本。
 
-## 五個 Skills
+## 13 個 Skills
 
 | Skill | 角色 | 用途 |
 |---|---|---|
@@ -23,6 +32,14 @@
 | `secure-development` | Developer / AppSec | Secure SDLC、Change、Testing、Source、Test Data、Evidence |
 | `infrastructure-security` | DevOps / Security | IAM、Secrets、Cloud、Config、Logging、Backup、Network、Vulnerability |
 | `continuous-assurance` | Assurance | Control Testing、Finding、CAPA、Audit Preparation，不取代獨立 Internal Audit |
+| `ai-organization-governance` | 組織管理 | 職務、委任、主管、覆核及職責分離 |
+| `ai-agent-lifecycle` | Agent 人事 | 任用、調職、停權、復權及退役 |
+| `ai-agent-competency` | 能力評測 | 版本綁定、情境測試及資格複評 |
+| `ai-agent-security` | 代理安全 | 模型、工具、記憶、供應鏈與隔離 |
+| `evidence-management` | 證據管理 | 來源、完整性、時效與獨立驗證 |
+| `risk-management` | 風險管理 | 評估、處理、剩餘風險與 SoA |
+| `incident-continuity-management` | 事件應變 | 停權、通報、備援與復原演練 |
+| `legal-supplier-compliance` | 法遵、供應商 | 適用法規、契約、供應鏈及退場 |
 
 所有角色都必須先載入 `company-governance`。
 
@@ -46,20 +63,16 @@ Continuous Assurance / Independent Audit
 
 ### 1. 安裝 Skills
 
-把五個 Skill 目錄放進 Agent Runtime 支援的 Skills 路徑。
+把基礎及所需職務的 Skill 目錄放進 Agent Runtime 支援的 Skills 路徑。
 
 ### 2. 建立公司的 Canonical Governance Repository
 
-複製：
+從專案根目錄建立獨立的草稿目錄，將輸出的路徑交給 Runtime。正式上線前，將資料移至有權限管理及版本控制的公司治理庫。
 
 ```bash
-cp -R company-governance/assets/governance-template ./company-governance
-```
-
-並設定（若 Runtime 支援）：
-
-```bash
-export COMPANY_GOVERNANCE_ROOT=/path/to/company-governance
+export COMPANY_GOVERNANCE_ROOT="$(mktemp -d ../isms-draft.XXXXXXXX)"
+cp -R company-governance/assets/governance-template/. "${COMPANY_GOVERNANCE_ROOT:?}/"
+echo "$COMPANY_GOVERNANCE_ROOT"
 ```
 
 ### 3. 先執行結構檢查
@@ -67,7 +80,7 @@ export COMPANY_GOVERNANCE_ROOT=/path/to/company-governance
 ```bash
 python company-governance/scripts/validate_skill_pack.py
 python company-governance/scripts/validate_governance_repo.py \
-  --root /path/to/company-governance --mode structure
+  --root "$COMPANY_GOVERNANCE_ROOT" --mode structure
 ```
 
 ### 4. 依 `references/workflows/establish-isms.md` 建立 ISMS
@@ -95,11 +108,21 @@ Agent 依 `operate-isms.md` 執行 Change、Risk Reassessment、Applicable Contr
 
 ```bash
 python company-governance/scripts/validate_governance_repo.py \
-  --root /path/to/company-governance --mode readiness
+  --root "$COMPANY_GOVERNANCE_ROOT" --mode readiness
 
-# 從 Skill Pack repo 根目錄執行完整回歸測試（Python 標準函式庫，無額外套件）
+# 從 Skill Pack repo 根目錄執行完整回歸測試
 python -m unittest discover -v
 ```
+
+### 正式紀錄檢查與授權預檢
+
+```bash
+python company-governance/scripts/agent_policy.py --root "$COMPANY_GOVERNANCE_ROOT"
+python company-governance/scripts/agent_policy.py --root "$COMPANY_GOVERNANCE_ROOT" --request request.yaml
+python company-governance/scripts/validate_governance_repo.py --root "$COMPANY_GOVERNANCE_ROOT" --mode operational
+```
+
+request.yaml 欄位及外部平台執行條件見[手冊第 3 節](company-governance/references/agent-operations.md)。原始範本只應通過 structure。預檢拒絕與資料失敗會以非零狀態結束。L3 需要不同身分及職務的覆核，L4 保留決策不能用工具預檢代替。只允許平台從可信快照執行，不接受代理提交的自製授權檔。
 
 ## Documented Information
 
