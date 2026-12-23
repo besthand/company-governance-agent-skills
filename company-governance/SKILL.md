@@ -13,6 +13,8 @@ Use the trusted COMPANY_GOVERNANCE_ROOT or an explicitly supplied canonical loca
 
 For AI operations first read [Agent operations](references/agent-operations.md). Use its event routing table to load the relevant specialist skills. Assign the operator, accountable owner, distinct reviewer and escalation path before action. Keep human obligations and machine qualification separate.
 
+For connector selection, platform changes, scheduling, notifications, cross-role work or certification preparation, read [Automation and review](references/automation.md) and load the indicated specialist. Track missing permissions through an assigned task. A scheduled job, delivered notification or generated index alone does not establish successful execution.
+
 ## 2. Load the ISO execution model
 
 For ISMS work read only the needed parts of:

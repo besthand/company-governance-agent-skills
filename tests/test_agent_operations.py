@@ -39,7 +39,7 @@ class SnapshotDumper(yaml.SafeDumper):
         return True
 
 
-class Operations(unittest.TestCase):
+class SnapshotCase(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -79,6 +79,60 @@ class Operations(unittest.TestCase):
         self.assertIn("status=" + ("FAIL" if expected else "PASS"), result.stdout)
         return result.stdout
 
+    def fill_markers(self):
+        for path in self.root.rglob("*"):
+            if path.is_file():
+                path.write_text(path.read_text().replace("TBD", "Recorded")
+                                .replace("TO_BE_CONFIRMED", "Recorded"))
+
+    def synthetic_records(self):
+        self.save("registers/organization", organization=dict(legal_entity="Test Co", top_management="Founder"))
+        for name in ("records/isms-scope.md", "governance/information-security-policy.md",
+                     "records/management-review-record.md", "records/internal-audit-report.md"):
+            path = self.root / name
+            header, body = path.read_text().split("---")[1:3]
+            data = yaml.safe_load(header)
+            if "audit" in name:
+                data.update(status="FINAL", auditor="External", independence_statement="No conflict",
+                            competence_ref="demo:cv", reporting_ref="demo:report")
+            else:
+                data.update(status="ACTIVE", approval_status="APPROVED", approval_ref="demo:approved")
+                if "management-review" in name:
+                    data["review_date"] = NOW
+            path.write_text("---\n" + yaml.safe_dump(data) + "---" + body)
+        self.save("registers/risks", risks=[dict(id="R1", owner="Founder", assessment_ref="demo:r")])
+        self.plan = dict(id="P1", owner="Founder", risk_id="R1", necessary_controls=["A.6.5", "ORG-1"],
+                         treatment="mitigate", residual_assessment="demo:remaining",
+                         approval_ref="demo:approve", acceptance_ref="demo:accepted")
+        self.save("records/risk-treatment-plan", treatments=[self.plan])
+        self.evidence = []
+
+        def reviewed(key):
+            ref = "demo:" + key
+            self.evidence.append(dict(**WINDOW, id=ref, target=key, criteria="test-" + key,
+                                      source="simulation", native_ref=ref, integrity_ref=ref,
+                                      collector="one", verifier="two", verification_ref=ref,
+                                      verified_at=NOW - timedelta(minutes=5), result="PASS"))
+            return dict(owner="Founder", implementation_ref=ref, status="PASS",
+                        test_criteria=["test-" + key], evidence_sources=[ref])
+
+        def control(key):
+            row = dict(control_id=key, owner="Founder", applicable=False,
+                       status="NOT_TESTED", justification="synthetic fixture")
+            if key in self.plan["necessary_controls"]:
+                row.update(reviewed(key), applicable=True, implemented=True, necessary_control_ref="P1")
+            return row
+
+        self.controls = [control(key) for key in sorted(ANNEX)]
+        self.extra = [control("ORG-1")]
+        self.save("registers/soa", soa=self.controls, additional_controls=self.extra)
+        clauses = read(BASE, "references/iso27001/clause-registry.yaml")["requirements"]
+        self.reviews = [dict(clause=c["clause"], **reviewed(c["clause"])) for c in clauses]
+        self.save("records/clause-reviews", reviews=self.reviews)
+        self.save("records/evidence", evidence=self.evidence)
+
+
+class Operations(SnapshotCase):
     def test_policy_levels(self):
         for action, level in [("inspect", "L0"), ("run_tests", "L1"), ("deploy", "L3")]:
             self.assertEqual(decide(self.root, dict(self.request, action=action), NOW), level)
@@ -175,58 +229,6 @@ class Operations(unittest.TestCase):
         self.fill_markers()
         self.cli("readiness", 0)
         self.assertIn("legal_entity", self.cli("operational", 1))
-
-    def fill_markers(self):
-        for path in self.root.rglob("*"):
-            if path.is_file():
-                path.write_text(path.read_text().replace("TBD", "Recorded")
-                                .replace("TO_BE_CONFIRMED", "Recorded"))
-
-    def synthetic_records(self):
-        self.save("registers/organization", organization=dict(legal_entity="Test Co", top_management="Founder"))
-        for name in ("records/isms-scope.md", "governance/information-security-policy.md",
-                     "records/management-review-record.md", "records/internal-audit-report.md"):
-            path = self.root / name
-            header, body = path.read_text().split("---")[1:3]
-            data = yaml.safe_load(header)
-            if "audit" in name:
-                data.update(status="FINAL", auditor="External", independence_statement="No conflict",
-                            competence_ref="demo:cv", reporting_ref="demo:report")
-            else:
-                data.update(status="ACTIVE", approval_status="APPROVED", approval_ref="demo:approved")
-                if "management-review" in name:
-                    data["review_date"] = NOW
-            path.write_text("---\n" + yaml.safe_dump(data) + "---" + body)
-        self.save("registers/risks", risks=[dict(id="R1", owner="Founder", assessment_ref="demo:r")])
-        self.plan = dict(id="P1", owner="Founder", risk_id="R1", necessary_controls=["A.6.5", "ORG-1"],
-                         treatment="mitigate", residual_assessment="demo:remaining",
-                         approval_ref="demo:approve", acceptance_ref="demo:accepted")
-        self.save("records/risk-treatment-plan", treatments=[self.plan])
-        self.evidence = []
-
-        def reviewed(key):
-            ref = "demo:" + key
-            self.evidence.append(dict(**WINDOW, id=ref, target=key, criteria="test-" + key,
-                                      source="simulation", native_ref=ref, integrity_ref=ref,
-                                      collector="one", verifier="two", verification_ref=ref,
-                                      verified_at=NOW - timedelta(minutes=5), result="PASS"))
-            return dict(owner="Founder", implementation_ref=ref, status="PASS",
-                        test_criteria=["test-" + key], evidence_sources=[ref])
-
-        def control(key):
-            row = dict(control_id=key, owner="Founder", applicable=False,
-                       status="NOT_TESTED", justification="synthetic fixture")
-            if key in self.plan["necessary_controls"]:
-                row.update(reviewed(key), applicable=True, implemented=True, necessary_control_ref="P1")
-            return row
-
-        self.controls = [control(key) for key in sorted(ANNEX)]
-        self.extra = [control("ORG-1")]
-        self.save("registers/soa", soa=self.controls, additional_controls=self.extra)
-        clauses = read(BASE, "references/iso27001/clause-registry.yaml")["requirements"]
-        self.reviews = [dict(clause=c["clause"], **reviewed(c["clause"])) for c in clauses]
-        self.save("records/clause-reviews", reviews=self.reviews)
-        self.save("records/evidence", evidence=self.evidence)
 
     def test_management_review_and_independent_audit(self):
         self.synthetic_records()

@@ -7,10 +7,15 @@ errors=[]
 skills = """company-governance ai-ciso-governance secure-development infrastructure-security
 continuous-assurance ai-organization-governance ai-agent-lifecycle ai-agent-competency
 ai-agent-security evidence-management risk-management incident-continuity-management
-legal-supplier-compliance""".split()
+legal-supplier-compliance capability-discovery platform-integration governance-automation
+notification-management governance-task-orchestration iso27001-certification-readiness""".split()
 for name in skills:
     path = root / name / "SKILL.md"
-    if not path.is_file() or f"name: {name}\n" not in path.read_text():
+    try:
+        meta = read(root, f"{name}/SKILL.md")
+    except (OSError, ValueError):
+        meta = {}
+    if meta.get("name") != name or not str(meta.get("description", "")).strip():
         errors.append(f"missing or invalid {path}")
 # 25 clause entries
 ct=(root/'company-governance/references/iso27001/clause-registry.yaml').read_text()
@@ -46,5 +51,5 @@ for m in re.finditer(r'template: "records/([^"]+)"',ct):
     if not (root/'company-governance/assets/governance-template/records'/m.group(1)).exists(): errors.append('missing record template '+m.group(1))
 print('FAIL' if errors else 'PASS')
 for e in errors: print('ERROR:',e)
-if not errors: print('skills=13 clauses=25 controls=93 documented_information=16 soa=93')
+if not errors: print(f'skills={len(skills)} clauses=25 controls=93 documented_information=16 soa=93')
 sys.exit(1 if errors else 0)

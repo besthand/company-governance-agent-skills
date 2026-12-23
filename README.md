@@ -1,10 +1,18 @@
-# Company Governance Agent Skills v0.3
+# Company Governance Agent Skills v0.4
 
 這是一套讓 AI Agent 能實際執行 **ISO/IEC 27001:2022 + Amd 1:2024** 治理工作的 Agent Skills Pack。它不是 GRC SaaS，也不自己實作 IAM、CI/CD、SIEM 或 Cloud Security；它把 ISO 27001 的管理系統要求、文件／記錄、風險處理、SoA、93 個 Annex A reference controls、稽核與改善流程，轉成 Agent 可以逐項執行的規格。
 
-## v0.3 AI 組織治理
+## v0.4 自動化與驗證準備
 
-從 [Agent 操作手冊](company-governance/references/agent-operations.md) 開始。新版將任用、權限、能力、風險及證據連到同一份正式資料。範本預設所有代理為 CANDIDATE，無人取得操作權。13 個 Skills 可按職務選用，平台仍須負責身分、權限與不可由代理改寫的稽核紀錄。
+新增六個 Skills，從工具盤點、平台整合、排程、告警、工作分派到驗證準備共用同一套任務與證據識別碼。詳見 [操作手冊與範例](company-governance/references/automation.md)。
+
+- 在專案根目錄執行 `python -m unittest tests.test_automation -v` 可用隔離資料演練交接流程。
+- 從 v0.3 升級時新增 `records/automation.yaml`，依手冊關聯既有營運與證據紀錄。原有檢查可獨立執行。
+- `company-governance/scripts/automation_review.py` 可產生九區內部查核索引和缺口清單。實際操作、排程與通知由有權限的 Runtime 及平台執行，查核工具不自行連線。
+
+## AI 組織治理
+
+從 [Agent 操作手冊](company-governance/references/agent-operations.md) 開始。新版將任用、權限、能力、風險及證據連到同一份正式資料。範本預設所有代理為 CANDIDATE，無人取得操作權。19 個 Skills 可按職務選用，平台仍須負責身分、權限與不可由代理改寫的稽核紀錄。
 
 - 測試環境使用 Python 3.12。先執行 `python -m pip install -r requirements.txt`。若只安裝基礎 Skill，執行腳本的環境也需要 PyYAML 6.0.3。
 - 在專案根目錄執行 `python -m unittest discover -v`。隔離測試會建立暫時名冊、委任、SoA、條款與證據，包含合法部署、拒絕自批、過期證據及調職退役等案例。
@@ -23,7 +31,7 @@
 
 > 本 Skill Pack 使用原創摘要與操作規格，不取代 ISO/IEC 27001:2022 正版標準。正式導入與稽核應持有合法版本的標準文本。
 
-## 13 個 Skills
+## 19 個 Skills
 
 | Skill | 角色 | 用途 |
 |---|---|---|
@@ -40,6 +48,12 @@
 | `risk-management` | 風險管理 | 評估、處理、剩餘風險與 SoA |
 | `incident-continuity-management` | 事件應變 | 停權、通報、備援與復原演練 |
 | `legal-supplier-compliance` | 法遵、供應商 | 適用法規、契約、供應鏈及退場 |
+| `capability-discovery` | 工具盤點 | 確認 Skills、MCP、Connector 與 API 的可用範圍 |
+| `platform-integration` | 平台整合 | 操作預檢、執行、原生結果讀回 |
+| `governance-automation` | 治理排程 | 事件、週期、漏跑、有限重試 |
+| `notification-management` | 通報 | 回執、備援與升級 |
+| `governance-task-orchestration` | 任務協調 | 跨角色分派、人工接手及複測 |
+| `iso27001-certification-readiness` | 驗證準備 | 第一及第二階段模擬稽核、證據索引、後續追蹤 |
 
 所有角色都必須先載入 `company-governance`。
 

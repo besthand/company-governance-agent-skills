@@ -1,0 +1,16 @@
+document_control:
+  id: TBD
+  owner: TBD
+  version: "0.1"
+  status: DRAFT
+  approver: TBD
+  approval_ref: TBD
+  approval_status: PENDING
+  classification: INTERNAL
+  retention: TBD
+  review_trigger: "platform, access, workflow or notification change"
+# See company-governance/references/automation.md for the snapshot contract.
+capabilities: []
+schedules: []
+tasks: []
+notifications: []
